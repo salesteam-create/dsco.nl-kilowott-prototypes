@@ -216,9 +216,9 @@
       // pinned: open to full bleed
       // explicit from-values: browsers shorten inset() to 3 values, which GSAP would read as left = 0 (a sideways jump)
       .fromTo('.spotlight__media', { clipPath: 'inset(8% 20% 16% 20%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'sine.inOut', immediateRender: false }, 1)
-      .to('.spotlight__media img', { scale: 1, duration: 1.3 }, 1)
-      .to('.spotlight__label', { opacity: 0, y: 30, duration: 0.45 }, 1)
-      .to('.spotlight__shade', { opacity: 1, duration: 0.5 }, 1.7)
+      .fromTo('.spotlight__media img', { scale: 1.14 }, { scale: 1, duration: 1.3, immediateRender: false }, 1)
+      .fromTo('.spotlight__label', { opacity: 1, y: 0 }, { opacity: 0, y: 30, duration: 0.45, immediateRender: false }, 1)
+      .fromTo('.spotlight__shade', { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: false }, 1.7)
       .fromTo('.spotlight__content', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power1.out' }, 1.9)
       .to({}, { duration: 0.4 }, 2.4);
 
@@ -303,7 +303,7 @@
     }
     var T0 = 1.3, STEP = 1.2;
     var tl = gsap.timeline({
-      defaults: { ease: 'power2.inOut', duration: 1 },
+      defaults: { ease: 'power2.inOut', duration: 1, immediateRender: false },
       scrollTrigger: {
         trigger: '.moments', start: 'top top', end: function () { return '+=' + window.innerHeight * 3.6; },
         pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
@@ -315,21 +315,29 @@
         }
       }
     });
-    gsap.set(caps, { opacity: 0 });
-    tl.fromTo(imgs[0], box('enter', { opacity: 1 }), box('main'), 0)
-      .fromTo(caps[0], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.55)
-      .fromTo(imgs[1], box('next', { opacity: 0, y: 40 }), { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.6);
-    for (var k = 2; k < n; k++) gsap.set(imgs[k], { opacity: 0 });
-    for (var i = 0; i < n - 1; i++) {
-      var t = T0 + i * STEP;
-      tl.to(imgs[i], box('thumb'), t)
-        .to(imgs[i + 1], box('main'), t)
-        .to(caps[i], { opacity: 0, y: -20, duration: 0.4, ease: 'power1.in' }, t)
-        .fromTo(caps[i + 1], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, t + 0.55);
-      if (i > 0) tl.to(imgs[i - 1], { opacity: 0, scale: 0.85, duration: 0.5 }, t);
-      if (i + 2 < n) tl.fromTo(imgs[i + 2], box('next', { opacity: 0, y: 40 }), { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, t + 0.6);
-    }
-    tl.to({}, { duration: 0.5 });
+    // Explicit resting state for every element before the timeline runs, so nothing
+    // ever falls back to its natural image size (e.g. after a reload mid-page).
+    imgs.forEach(function (im, i) {
+      gsap.set(im, i === 0 ? box('enter', { opacity: 1, y: 0, scale: 1 }) : box('next', { opacity: 0, y: 40, scale: 1 }));
+    });
+    gsap.set(caps, { opacity: 0, y: 24 });
+
+    var vis = { opacity: 1, y: 0, scale: 1 };
+    imgs.forEach(function (im, i) {
+      // appear
+      if (i === 0) tl.fromTo(im, box('enter', vis), box('main', vis), 0);
+      else tl.fromTo(im, box('next', { opacity: 0, y: 40, scale: 1 }), box('next', vis), i === 1 ? 0.6 : T0 + (i - 2) * STEP + 0.6)
+             .fromTo(im, box('next', vis), box('main', vis), T0 + (i - 1) * STEP);
+      // shrink to thumbnail
+      if (i <= n - 2) tl.fromTo(im, box('main', vis), box('thumb', vis), T0 + i * STEP);
+      // leave
+      if (i <= n - 3) tl.fromTo(im, box('thumb', vis), box('thumb', { opacity: 0, y: 0, scale: 0.85 }), T0 + (i + 1) * STEP);
+    });
+    caps.forEach(function (cp, i) {
+      tl.fromTo(cp, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, i === 0 ? 0.55 : T0 + (i - 1) * STEP + 0.55);
+      if (i < n - 1) tl.fromTo(cp, { opacity: 1, y: 0 }, { opacity: 0, y: -20, duration: 0.4, ease: 'power1.in' }, T0 + i * STEP);
+    });
+    tl.to({}, { duration: 0.5 }, T0 + (n - 2) * STEP + 1);
   }
 
   /* ===== Fabric deck: a stack of swatch cards fans out into a 3D row ===== */
@@ -352,16 +360,19 @@
         gsap.set(c, { transformOrigin: '50% 190%' });
         tl.fromTo(c, { rotationZ: tilt(i) * 0.6, y: -i * 2, scale: 0.15, opacity: 0 },
           { scale: 1, opacity: 1, duration: 0.6, ease: 'power2.out' }, (n - 1 - i) * 0.025)
-          .to(c, { rotationZ: k * 6.5, y: 0, duration: 1, ease: 'power3.inOut' }, 0.85)
-          .to(c, { rotationZ: k * 4.5, duration: 1.3, ease: 'sine.inOut' }, 2)
-          .to(c, { rotationZ: tilt(i) * 0.6, y: -i * 2, duration: 0.9, ease: 'power3.inOut' }, 3.45);
+          .fromTo(c, { rotationZ: tilt(i) * 0.6, y: -i * 2 }, { rotationZ: k * 6.5, y: 0, duration: 1, ease: 'power3.inOut', immediateRender: false }, 0.85)
+          .fromTo(c, { rotationZ: k * 6.5 }, { rotationZ: k * 4.5, duration: 1.3, ease: 'sine.inOut', immediateRender: false }, 2)
+          .fromTo(c, { rotationZ: k * 4.5, y: 0 }, { rotationZ: tilt(i) * 0.6, y: -i * 2, duration: 0.9, ease: 'power3.inOut', immediateRender: false }, 3.45);
         return;
       }
       tl.fromTo(c, { x: 0, y: -i * 2, z: -i * 3, rotationZ: tilt(i), rotationY: 0, scale: 0.15, opacity: 0 },
         { scale: 1, opacity: 1, duration: 0.6, ease: 'power2.out' }, (n - 1 - i) * 0.025)
-        .to(c, { x: function () { return k * spacing(); }, y: 0, z: -Math.abs(k) * 40, rotationZ: 0, rotationY: -42, duration: 1, ease: 'power3.inOut' }, 0.85)
-        .to(c, { x: function () { return k * spacing() * 0.94; }, rotationY: 42, duration: 1.3, ease: 'sine.inOut' }, 2)
-        .to(c, { x: 0, y: -i * 2, z: -i * 3, rotationY: 0, rotationZ: tilt(i), duration: 0.9, ease: 'power3.inOut' }, 3.45);
+        .fromTo(c, { x: 0, y: -i * 2, z: -i * 3, rotationZ: tilt(i), rotationY: 0 },
+          { x: function () { return k * spacing(); }, y: 0, z: -Math.abs(k) * 40, rotationZ: 0, rotationY: -42, duration: 1, ease: 'power3.inOut', immediateRender: false }, 0.85)
+        .fromTo(c, { x: function () { return k * spacing(); }, rotationY: -42 },
+          { x: function () { return k * spacing() * 0.94; }, rotationY: 42, duration: 1.3, ease: 'sine.inOut', immediateRender: false }, 2)
+        .fromTo(c, { x: function () { return k * spacing() * 0.94; }, y: 0, z: -Math.abs(k) * 40, rotationY: 42, rotationZ: 0 },
+          { x: 0, y: -i * 2, z: -i * 3, rotationY: 0, rotationZ: tilt(i), duration: 0.9, ease: 'power3.inOut', immediateRender: false }, 3.45);
     });
     tl.fromTo('.deck__foot', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 1.2)
       .to({}, { duration: 0.3 });

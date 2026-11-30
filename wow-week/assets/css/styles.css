@@ -308,7 +308,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .moments__count i { position: relative; flex: 1; height: 1px; background: var(--line); }
 .moments__count b { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(.25); }
 .moments__count span:first-child { color: var(--ink); }
-.moment__img { position: absolute; margin: 0; overflow: hidden; border-radius: 4px; background: var(--sand); will-change: left, top, width, height; }
+.moment__img { position: absolute; left: 70.5vw; top: 60vh; width: 10vw; height: 12.5vw; opacity: 0; margin: 0; overflow: hidden; border-radius: 4px; background: var(--sand); will-change: left, top, width, height; }
 .moment__img img { width: 100%; height: 100%; object-fit: cover; }
 .moment__cap {
   position: absolute; left: 70.5vw; top: 38vh; width: min(20vw, 300px); opacity: 0; z-index: 2;
@@ -669,7 +669,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .moments__count { display: none; }
   .moment { margin-bottom: 9vh; }
   .moment:last-child { margin-bottom: 0; }
-  .moment__img { position: relative; aspect-ratio: 4/5; will-change: auto; }
+  .moment__img { position: relative; left: auto; top: auto; width: auto; height: auto; opacity: 1; aspect-ratio: 4/5; will-change: auto; }
   .moment__cap { position: static; width: auto; opacity: 1; margin-top: 22px; }
   .deck__head { top: 11vh; }
   .deck__stage { --cw: 38vw; top: 49%; }
@@ -736,7 +736,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .rm .moments__intro, .no-js .moments__intro { position: static; width: auto; max-width: 640px; margin-bottom: 8vh; }
 .rm .moments__count, .no-js .moments__count { display: none; }
 .rm .moment, .no-js .moment { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; margin-bottom: 10vh; }
-.rm .moment__img, .no-js .moment__img { position: relative; aspect-ratio: 4/3; }
+.rm .moment__img, .no-js .moment__img { position: relative; left: auto; top: auto; width: auto; height: auto; opacity: 1; aspect-ratio: 4/3; }
 .rm .moment__cap, .no-js .moment__cap { position: static; opacity: 1; width: auto; }
 .rm .deck__pin, .no-js .deck__pin { height: auto; padding: 14vh 0; }
 .rm .deck__head, .rm .deck__foot, .no-js .deck__head, .no-js .deck__foot { position: static; transform: none; margin: 0 auto; }
