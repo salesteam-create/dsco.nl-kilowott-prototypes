@@ -243,40 +243,48 @@
 
     <!-- 5. ART EXHIBITION -->
     <section class="art" id="art" aria-labelledby="art-title">
-      <div class="art__intro">
-        <div>
-          <span class="chapter eyebrow" data-reveal>04 · Art exhibition</span>
-          <h2 class="h2" id="art-title" data-split>Art exhibition: <em>Yura Harutyunyan</em></h2>
-          <span class="art__years" data-reveal>Armenian painter, 1950–2024</span>
+      <!-- Walk-through gallery: scrolling moves the visitor forward through the exhibition -->
+      <div class="tunnel">
+        <div class="tunnel__pin">
+          <div class="tunnel__glow" aria-hidden="true"></div>
+          <div class="tunnel__stage">
+            <div class="tunnel__layer tunnel__title">
+              <span class="chapter eyebrow">04 · Art exhibition</span>
+              <h2 class="h2" id="art-title">Art exhibition: <em>Yura Harutyunyan</em></h2>
+              <span class="art__years">Armenian painter, 1950–2024</span>
+              <p class="tunnel__lead">Abstract and figurative art by Armenian painter Yura Harutyunyan (1950–2024). Yura’s son, Gregor, works together with his wife Marina at Dutch Seating Company.</p>
+              <span class="tunnel__hint" aria-hidden="true">Scroll to walk through the exhibition</span>
+            </div>
+          <figure class="tunnel__layer painting" data-title="Garden 2" data-meta="Oil and acrylic on canvas · 2012">
+            <div class="painting__frame"><div><img src="assets/img/art-garden.webp" alt="Garden 2 by Yura Harutyunyan, abstract painting in red, yellow and blue" width="1400" height="1140" loading="lazy"></div></div>
+            <figcaption><b>Garden 2</b><span>Oil and acrylic on canvas · 2012</span></figcaption>
+          </figure>
+          <figure class="tunnel__layer painting" data-title="Composition" data-meta="Acrylic on canvas · 2011">
+            <div class="painting__frame"><div><img src="assets/img/art-composition-red.webp" alt="Composition by Yura Harutyunyan, abstract shapes on a red field" width="960" height="674" loading="lazy"></div></div>
+            <figcaption><b>Composition</b><span>Acrylic on canvas · 2011</span></figcaption>
+          </figure>
+          <figure class="tunnel__layer painting" data-title="A testimony of light" data-meta="Oil on canvas · 2011">
+            <div class="painting__frame"><div><img src="assets/img/art-testimony.webp" alt="A testimony of light by Yura Harutyunyan" width="960" height="840" loading="lazy"></div></div>
+            <figcaption><b>A testimony of light</b><span>Oil on canvas · 2011</span></figcaption>
+          </figure>
+          <figure class="tunnel__layer painting" data-title="Feeling" data-meta="Oil on canvas · 2018">
+            <div class="painting__frame"><div><img src="assets/img/art-feeling.webp" alt="Feeling by Yura Harutyunyan, abstract painting in orange and grey" width="1400" height="1021" loading="lazy"></div></div>
+            <figcaption><b>Feeling</b><span>Oil on canvas · 2018</span></figcaption>
+          </figure>
+          <figure class="tunnel__layer painting" data-title="Dream" data-meta="Oil on canvas · 1984">
+            <div class="painting__frame"><div><img src="assets/img/art-dream.webp" alt="Dream by Yura Harutyunyan, textured painting in ochre and umber" width="1400" height="1066" loading="lazy"></div></div>
+            <figcaption><b>Dream</b><span>Oil on canvas · 1984</span></figcaption>
+          </figure>
+          <figure class="tunnel__layer painting" data-title="Birth in series" data-meta="Oil and acrylic on canvas · 2019">
+            <div class="painting__frame"><div><img src="assets/img/art-birth.webp" alt="Birth in series by Yura Harutyunyan, figurative line painting" width="960" height="751" loading="lazy"></div></div>
+            <figcaption><b>Birth in series</b><span>Oil and acrylic on canvas · 2019</span></figcaption>
+          </figure>
+          </div>
+          <div class="tunnel__hud" aria-hidden="true">
+            <div class="tunnel__cap"><b data-tunnel-title>Garden 2</b><span data-tunnel-meta>Oil and acrylic on canvas · 2012</span></div>
+            <div class="tunnel__count"><span data-tunnel-num>01</span><i><b></b></i><span>06</span></div>
+          </div>
         </div>
-        <p class="body-l" data-reveal>Abstract and figurative art by Armenian painter Yura Harutyunyan (1950–2024). Yura’s son, Gregor, works together with his wife Marina at Dutch Seating Company.</p>
-      </div>
-
-      <div class="gallery">
-        <figure class="painting painting--1" data-speed="0.06">
-          <div class="painting__frame" data-img-reveal><div><img src="assets/img/art-garden.webp" alt="Garden 2 by Yura Harutyunyan, abstract painting in red, yellow and blue" width="1400" height="1140" loading="lazy"></div></div>
-          <figcaption><b>Garden 2</b><span>Oil and acrylic on canvas · 2012</span></figcaption>
-        </figure>
-        <figure class="painting painting--2" data-speed="-0.12">
-          <div class="painting__frame" data-img-reveal><div><img src="assets/img/art-composition-red.webp" alt="Composition by Yura Harutyunyan, abstract shapes on a red field" width="960" height="674" loading="lazy"></div></div>
-          <figcaption><b>Composition</b><span>Acrylic on canvas · 2011</span></figcaption>
-        </figure>
-        <figure class="painting painting--3" data-speed="0.1">
-          <div class="painting__frame" data-img-reveal><div><img src="assets/img/art-testimony.webp" alt="A testimony of light by Yura Harutyunyan" width="960" height="840" loading="lazy"></div></div>
-          <figcaption><b>A testimony of light</b><span>Oil on canvas · 2011</span></figcaption>
-        </figure>
-        <figure class="painting painting--4" data-speed="-0.08">
-          <div class="painting__frame" data-img-reveal><div><img src="assets/img/art-feeling.webp" alt="Feeling by Yura Harutyunyan, abstract painting in orange and grey" width="1400" height="1021" loading="lazy"></div></div>
-          <figcaption><b>Feeling</b><span>Oil on canvas · 2018</span></figcaption>
-        </figure>
-        <figure class="painting painting--5" data-speed="0.12">
-          <div class="painting__frame" data-img-reveal><div><img src="assets/img/art-dream.webp" alt="Dream by Yura Harutyunyan, textured painting in ochre and umber" width="1400" height="1066" loading="lazy"></div></div>
-          <figcaption><b>Dream</b><span>Oil on canvas · 1984</span></figcaption>
-        </figure>
-        <figure class="painting painting--6" data-speed="-0.06">
-          <div class="painting__frame" data-img-reveal><div><img src="assets/img/art-birth.webp" alt="Birth in series by Yura Harutyunyan, figurative line painting" width="960" height="751" loading="lazy"></div></div>
-          <figcaption><b>Birth in series</b><span>Oil and acrylic on canvas · 2019</span></figcaption>
-        </figure>
       </div>
 
       <div class="quote">

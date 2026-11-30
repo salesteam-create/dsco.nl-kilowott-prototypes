@@ -223,6 +223,7 @@
       .to({}, { duration: 0.4 }, 2.4);
 
     buildDeck();
+    var stopTunnel = buildTunnel(true);
 
     /* Room: paintings change on the wall as you scroll */
     var pieces = $$('.room__art .piece');
@@ -247,7 +248,7 @@
 
     var stopFloat = buildFloat(true);
 
-    return function () { current = 0; stopFloat(); };
+    return function () { current = 0; stopFloat(); stopTunnel(); };
   });
 
   mm.add('(max-width: 860px)', function () {
@@ -260,9 +261,10 @@
       gsap.from($('.moment__cap', m), { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 60%' } });
     });
     buildDeck();
+    var stopTunnel = buildTunnel(false);
     var stop = roomInterval();
     var stopFloat = buildFloat(false);
-    return function () { stop(); stopFloat(); };
+    return function () { stop(); stopFloat(); stopTunnel(); };
   });
 
   /* ---------- Header + dock ---------- */
@@ -388,6 +390,91 @@
     function onMove(e) {
       var mx = e.clientX / window.innerWidth - 0.5;
       movers.forEach(function (m) { m.qx(mx * m.d * 40); });
+    }
+    window.addEventListener('mousemove', onMove);
+    return function () { window.removeEventListener('mousemove', onMove); };
+  }
+
+
+  /* ===== Walk-through gallery: the camera moves forward through the exhibition =====
+     Layers sit at increasing depth; scroll drives one "camera z" value and every
+     layer is placed relative to it, so paintings glide in from the dark, sharpen
+     as you reach them and pass beside you. The last one is centred and you walk into it. */
+  function buildTunnel(desktop) {
+    var pin = $('.tunnel__pin');
+    var layers = $$('.tunnel__layer');
+    var paintings = layers.slice(1), n = paintings.length;
+    var hud = $('.tunnel__hud'), tEl = $('[data-tunnel-title]'), mEl = $('[data-tunnel-meta]');
+    var numEl = $('[data-tunnel-num]'), bar = $('.tunnel__count b'), hint = $('.tunnel__hint');
+    var GAP = desktop ? 1500 : 1200;
+    var spec = layers.map(function (el, i) {
+      if (i === 0) return { el: el, z: 0, x: 0, y: 0, ry: 0 };
+      var last = i === n, side = i % 2 ? -1 : 1;
+      return { el: el, z: -i * GAP, x: last ? 0 : side, y: (i % 3 - 1) * 0.03, ry: last ? 0 : -side * 14 };
+    });
+    var END = n * GAP + 1050;           // walk into the final painting: it fills the screen, then fades to dark before release
+    var state = { cam: 0 }, active = -1, tiltX = 0, tiltY = 0;
+
+    function render() {
+      var W = window.innerWidth, H = window.innerHeight;
+      var spread = desktop ? W * 0.21 : W * 0.13;
+      spec.forEach(function (s, i) {
+        var d = s.z + state.cam;                                // depth relative to the camera (0 = focus plane)
+        var far = Math.min(1, Math.max(0, (d + GAP * 3.4) / GAP)); // fade in from the dark
+        var passLimit = i === n ? 950 : (i === 0 ? 420 : 520);
+        var near = 1 - Math.min(1, Math.max(0, (d - passLimit * 0.35) / (passLimit * 0.65))); // fade as it passes
+        // paintings stay dim behind the title until the walk begins
+        var intro = i === 0 ? 1 : Math.min(1, state.cam / (GAP * 0.5));
+        var o = far * near * intro;
+        s.el.style.zIndex = String(Math.round(5000 + d));
+        s.el.style.opacity = o.toFixed(3);
+        s.el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+        s.el.style.transform = 'translate(-50%, -50%) translate3d(' + (s.x * spread) + 'px,' +
+          (s.y * H) + 'px,' + d + 'px) rotateY(' + s.ry + 'deg)';
+      });
+      pin.style.perspectiveOrigin = (50 + tiltX) + '% ' + (46 + tiltY) + '%';
+      // which painting is the visitor looking at?
+      var best = -1, bestD = -Infinity;
+      for (var k = 1; k <= n; k++) {
+        var dk = spec[k].z + state.cam;
+        if (dk < 350 && dk > -GAP * 0.75 && dk > bestD) { bestD = dk; best = k; }
+      }
+      if (best !== active) {
+        active = best;
+        if (best > 0) {
+          var p = spec[best].el;
+          tEl.textContent = p.getAttribute('data-title');
+          mEl.textContent = p.getAttribute('data-meta');
+          numEl.textContent = '0' + best;
+          gsap.fromTo([tEl, mEl], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: 'power2.out', overwrite: true });
+        }
+      }
+      var hudOn = state.cam > GAP * 0.55 && state.cam < n * GAP + 250;
+      hint.style.opacity = Math.max(0, 1 - state.cam / 220).toFixed(2);
+      hud.style.opacity = hudOn ? 1 : 0;
+      hud.style.transition = 'opacity .5s ease';
+      gsap.set(bar, { scaleX: Math.max(0, Math.min(1, state.cam / (n * GAP))) });
+    }
+
+    var tween = gsap.to(state, {
+      cam: END, ease: 'none',
+      scrollTrigger: {
+        trigger: '.tunnel', start: 'top top', end: function () { return '+=' + window.innerHeight * (n + 1.6); },
+        pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true
+      },
+      onUpdate: render
+    });
+    render();
+
+    if (!desktop) return function () {};
+    var tilt = { x: 0, y: 0 };
+    var tx = gsap.quickTo(tilt, 'x', { duration: 1.2, ease: 'power3.out', onUpdate: function () { tiltX = tilt.x; tiltY = tilt.y; render(); } });
+    var ty = gsap.quickTo(tilt, 'y', { duration: 1.2, ease: 'power3.out' });
+    function onMove(e) {
+      var r = pin.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      tx((e.clientX / window.innerWidth - 0.5) * -8);
+      ty((e.clientY / window.innerHeight - 0.5) * -6);
     }
     window.addEventListener('mousemove', onMove);
     return function () { window.removeEventListener('mousemove', onMove); };
