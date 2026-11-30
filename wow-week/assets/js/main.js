@@ -225,15 +225,16 @@
     var current = 0;
     function show(i) {
       if (i === current) return;
-      gsap.to(pieces[current], { opacity: 0, y: -10, duration: 0.6, ease: 'power2.out' });
-      gsap.fromTo(pieces[i], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' });
+      // paintings on a wall don't slide: a calm crossfade only
+      gsap.to(pieces[current], { opacity: 0, duration: 0.9, ease: 'power1.inOut' });
+      gsap.to(pieces[i], { opacity: 1, duration: 0.9, ease: 'power1.inOut' });
       title.textContent = pieces[i].getAttribute('data-title');
       meta.textContent = pieces[i].getAttribute('data-meta');
       dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
       current = i;
     }
     gsap.set(pieces, { opacity: 0 }); gsap.set(pieces[0], { opacity: 1 });
-    gsap.fromTo('.room__scene', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.room', start: 'top bottom', end: 'top top', scrub: true } });
+    gsap.fromTo('.room__scene', { scale: 1.06 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.room', start: 'top bottom', end: 'top top', scrub: true } });
     ScrollTrigger.create({
       trigger: '.room', start: 'top top', end: '+=180%', pin: true,
       onUpdate: function (self) { show(Math.min(pieces.length - 1, Math.floor(self.progress * pieces.length))); }
