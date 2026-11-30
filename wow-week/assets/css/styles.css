@@ -86,10 +86,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Typography ---------- */
 .eyebrow {
   font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .24em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  
 }
 .display {
   font-family: var(--serif);
@@ -98,7 +98,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   letter-spacing: -0.02em;
   margin: 0;
 }
-.display em, .serif-italic { font-style: italic; }
+.display em, .serif-italic { }
 .h2 {
   font-family: var(--serif);
   font-weight: 400;
@@ -131,10 +131,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   --bg: var(--ink); --fg: var(--paper);
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; gap: 14px;
-  height: 56px; padding: 0 28px;
+  height: 54px; padding: 0 26px;
   border-radius: 999px;
   background: var(--bg); color: var(--fg);
-  font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  font-size: 14px; letter-spacing: 0; 
   transition: color .5s var(--ease), transform .5s var(--ease);
 }
 .btn::before {
@@ -156,7 +156,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .link-u {
   position: relative; display: inline-flex; align-items: center; gap: 10px;
-  font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  font-size: 14px; letter-spacing: 0; 
   padding-bottom: 6px;
 }
 .link-u::after {
@@ -177,7 +177,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .loader__wow span { display: inline-block; overflow: hidden; }
 .loader__wow span i { display: block; font-style: normal; }
-.loader__wow span:nth-child(2) i { font-style: italic; color: var(--ochre-soft); }
+.loader__wow span:nth-child(2) i { color: var(--ochre-soft); }
 .loader__meta {
   position: absolute; left: 0; right: 0; bottom: 8vh;
   display: flex; justify-content: center; gap: 28px; opacity: 0;
@@ -211,7 +211,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .header.is-solid .header__logo img { filter: none; }
 .header__nav { display: flex; gap: 34px; }
 .header__nav a {
-  font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  font-size: 14px; letter-spacing: 0; 
   opacity: .82; transition: opacity .3s;
 }
 .header__nav a:hover { opacity: 1; }
@@ -219,7 +219,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .header .btn { height: 46px; padding: 0 22px; font-size: 12px; }
 .header:not(.is-solid) .btn { --bg: var(--paper); --fg: var(--ink); }
 .header:not(.is-solid) .btn:hover { color: var(--paper); }
-.header__date { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .82; }
+.header__date { font-size: 13px; letter-spacing: 0;  opacity: .82; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -246,8 +246,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero__eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; color: var(--ochre-soft); }
 .hero__eyebrow::before { content: ""; width: 40px; height: 1px; background: currentColor; }
 .hero__title { font-size: clamp(64px, 10.4vw, 188px); }
-.hero__title .wow { font-style: italic; color: var(--ochre-soft); }
-.hero__sub { margin-top: 22px; font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.6vw, 40px); line-height: 1.1; color: rgba(247,242,234,.92); }
+.hero__title .wow { color: var(--ochre-soft); }
+.hero__sub { margin-top: 22px; font-family: var(--serif); font-size: clamp(24px, 2.6vw, 40px); line-height: 1.1; color: rgba(247,242,234,.92); }
 .hero__aside { padding-bottom: 8px; }
 .hero__copy { margin: 0 0 28px; color: rgba(247,242,234,.82); max-width: 30em; font-size: 15px; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -259,7 +259,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .hero__fact { padding: 18px 24px 0 0; display: flex; gap: 14px; align-items: baseline; }
 .hero__fact + .hero__fact { padding-left: 24px; border-left: 1px solid var(--line-light); }
-.hero__fact .eyebrow { color: rgba(247,242,234,.55); font-size: 10px; flex: none; }
+.hero__fact .eyebrow { color: rgba(247,242,234,.55); font-size: 13px; flex: none; }
 .hero__fact strong { font-weight: 500; font-size: 15px; }
 .hero__scroll {
   position: absolute; right: var(--gutter); top: 50%;
@@ -303,7 +303,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .moments__lead { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
 .moments__count {
   position: absolute; left: var(--gutter); bottom: 10vh; width: min(22vw, 360px); z-index: 3;
-  display: flex; align-items: center; gap: 16px; font-size: 12px; letter-spacing: .14em; color: var(--muted);
+  display: flex; align-items: center; gap: 16px; font-size: 12px; letter-spacing: 0; color: var(--muted);
 }
 .moments__count i { position: relative; flex: 1; height: 1px; background: var(--line); }
 .moments__count b { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(.25); }
@@ -341,7 +341,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .swatch__tag {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px 11px;
   background: #f7f2ea; color: var(--ink);
-  font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); line-height: 1.3;
+  font-size: 11px; letter-spacing: 0;  color: var(--muted); line-height: 1.3;
 }
 .swatch__tag b { display: block; font-family: var(--serif); font-weight: 400; font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 2px; }
 .deck__foot { position: absolute; left: 50%; bottom: 8vh; transform: translateX(-50%); width: min(520px, calc(100% - 2 * var(--gutter))); margin: 0; text-align: center; font-size: 14px; color: var(--muted); }
@@ -357,7 +357,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .float__type .ft-line { display: block; }
 .float__type em { color: var(--ochre); }
-.float__tag { position: absolute; left: 0; right: 0; bottom: 8vh; z-index: 4; margin: 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.7vw, 28px); color: var(--ink-soft); padding: 0 var(--gutter); }
+.float__tag { position: absolute; left: 0; right: 0; bottom: 8vh; z-index: 4; margin: 0; text-align: center; font-family: var(--serif); font-size: clamp(20px, 1.7vw, 28px); color: var(--ink-soft); padding: 0 var(--gutter); }
 .obj { position: absolute; z-index: 1; height: auto; pointer-events: none; will-change: transform; filter: drop-shadow(0 26px 34px rgba(29,24,20,.16)); }
 .obj--front { z-index: 3; }
 .obj--1 { width: 13vw; left: 6%; top: 24%; }
@@ -393,12 +393,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .makers__craft img { filter: grayscale(1); }
 .makers__sig {
   display: flex; align-items: center; gap: 18px; color: rgba(247,242,234,.6);
-  font-family: var(--serif); font-style: italic; font-size: 22px;
+  font-family: var(--serif); font-size: 22px;
 }
 .makers__sig::before { content: ""; width: 48px; height: 1px; background: var(--ochre); }
 .makers__bgword {
   position: absolute; right: -4vw; bottom: -6vw; z-index: 0; pointer-events: none;
-  font-family: var(--serif); font-style: italic; font-size: 34vw; line-height: .7;
+  font-family: var(--serif); font-size: 34vw; line-height: .7;
   color: rgba(247,242,234,.035); white-space: nowrap;
 }
 .makers__grid { position: relative; z-index: 1; }
@@ -443,18 +443,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: absolute; left: 16px; top: 16px; z-index: 2;
   padding: 8px 14px; border-radius: 999px;
   background: var(--paper); color: var(--ink);
-  font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0; 
   box-shadow: 0 0 0 1px rgba(29,24,20,.12), 0 6px 16px -8px rgba(29,24,20,.35);
 }
 .card__tag--wow { background: var(--kelim); color: var(--paper); }
 .card__body { padding-top: 22px; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; }
-.card__num { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ochre); line-height: 1.3; }
+.card__num { font-family: var(--serif); font-size: 20px; color: var(--ochre); line-height: 1.3; }
 .card__title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2vw, 32px); line-height: 1.05; }
 .card__copy { grid-column: 2; margin: 6px 0 0; font-size: 15px; color: var(--ink-soft); }
 
 .programme__progress {
   position: absolute; left: var(--gutter); right: var(--gutter); bottom: 36px;
-  display: flex; align-items: center; gap: 20px; font-size: 12px; letter-spacing: .14em; color: var(--muted);
+  display: flex; align-items: center; gap: 20px; font-size: 12px; letter-spacing: 0; color: var(--muted);
 }
 .programme__bar { flex: 1; height: 1px; background: var(--line); position: relative; }
 .programme__bar i { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(0); }
@@ -480,18 +480,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 10px 18px 10px 10px; border-radius: 999px;
   background: rgba(247,242,234,.12); border: 1px solid rgba(247,242,234,.25);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  font-size: 13px; letter-spacing: .04em;
+  font-size: 13px; letter-spacing: 0;
 }
 .wow-price b {
   display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
-  background: var(--kelim); font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 14px;
+  background: var(--kelim); font-family: var(--serif); font-weight: 400; font-size: 14px;
 }
 .spotlight__label {
   position: absolute; z-index: 2; bottom: 7%; left: 0; right: 0;
   font-family: var(--serif); font-size: clamp(36px, 4.4vw, 72px); color: var(--ink); white-space: nowrap; text-align: center; line-height: 1;
   pointer-events: none;
 }
-.spotlight__label small { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; margin-top: 16px; color: var(--muted); }
+.spotlight__label small { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: 0;  margin-top: 16px; color: var(--muted); }
 
 /* ---------- Art exhibition ---------- */
 .art { position: relative; background: var(--night); color: var(--paper); overflow: hidden; }
@@ -504,7 +504,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .art__intro .chapter { color: rgba(247,242,234,.5); }
 .art__intro .h2 { margin-top: 26px; font-size: clamp(48px, 7.4vw, 128px); }
 .art__intro .h2 em { color: var(--ochre-soft); }
-.art__years { font-family: var(--serif); font-style: italic; color: rgba(247,242,234,.5); font-size: clamp(24px, 2.4vw, 36px); display: block; margin-top: 12px; }
+.art__years { font-family: var(--serif); color: rgba(247,242,234,.5); font-size: clamp(24px, 2.4vw, 36px); display: block; margin-top: 12px; }
 .art__intro .body-l { grid-column: 9 / span 4; color: rgba(247,242,234,.7); margin: 0 0 12px; }
 
 .gallery {
@@ -519,8 +519,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .painting__frame div { overflow: hidden; }
 .painting img { width: 100%; }
-.painting figcaption { margin-top: 16px; display: flex; justify-content: space-between; gap: 16px; font-size: 12px; color: rgba(247,242,234,.55); letter-spacing: .04em; }
-.painting figcaption b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 18px; color: rgba(247,242,234,.88); letter-spacing: 0; }
+.painting figcaption { margin-top: 16px; display: flex; justify-content: space-between; gap: 16px; font-size: 12px; color: rgba(247,242,234,.55); letter-spacing: 0; }
+.painting figcaption b { font-family: var(--serif); font-weight: 400; font-size: 18px; color: rgba(247,242,234,.88); letter-spacing: 0; }
 .painting--1 { grid-column: 1 / span 6; }
 .painting--2 { grid-column: 8 / span 5; margin-top: 18vh; }
 .painting--3 { grid-column: 2 / span 4; }
@@ -576,8 +576,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .room__copy h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.2vw, 52px); line-height: 1; margin: 18px 0 16px; }
 .room__copy p { margin: 0; font-size: 15px; color: var(--ink-soft); }
 .room__title { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
-.room__title b { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(24px, 2vw, 32px); }
-.room__title span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.room__title b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2vw, 32px); }
+.room__title span { font-size: 12px; letter-spacing: 0;  color: var(--muted); }
 .room__dots { display: flex; gap: 8px; margin-top: 16px; }
 .room__dots i { width: 22px; height: 2px; background: rgba(29,24,20,.2); transition: background .4s; }
 .room__dots i.is-on { background: var(--ink); }
@@ -601,7 +601,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .facts div { padding: 22px 0; border-bottom: 1px solid var(--line); }
 .facts div:nth-child(odd) { padding-right: 24px; }
 .facts div:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
-.facts dt { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.facts dt { font-size: 13px; letter-spacing: 0;  color: var(--muted); margin-bottom: 8px; }
 .facts dd { margin: 0; font-family: var(--serif); font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; }
 .facts dd small { display: block; font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 6px; }
 .visit__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
@@ -612,12 +612,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   margin-top: 26px; padding: 14px 16px; border: 1px dashed rgba(156,47,34,.5); border-radius: 4px;
   font-size: 12.5px; color: var(--kelim); background: rgba(156,47,34,.04);
 }
-.placeholder b { letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; margin-right: 6px; }
+.placeholder b { letter-spacing: 0; font-size: 12.5px; margin-right: 6px; }
 .visit__map { position: relative; min-height: 420px; background: var(--sand); }
 .visit__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.85) sepia(.25) contrast(1.02); }
 .visit__map-label {
   position: absolute; left: 18px; bottom: 18px; z-index: 2;
-  padding: 10px 16px; background: var(--paper); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .08em;
+  padding: 10px 16px; background: var(--paper); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0;
   box-shadow: 0 10px 24px -12px rgba(29,24,20,.5);
 }
 
@@ -771,29 +771,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .rm .swatch, .no-js .swatch { position: relative; left: auto; top: auto; }
 
 
-/* ---------- Typography: Google Sans Flex ----------
-   One variable family for everything. Large display type is slightly narrowed
-   and tightly tracked; emphasis uses the slant axis; the WOW motif goes wider and heavier. */
-.display, .h2, .manifesto__text, .footer__line, .float__type, .deck__title, .moments__title, .loader__wow, .spotlight__label {
-  font-weight: 420; font-stretch: 92%; letter-spacing: -0.035em;
-}
-.lead, .hero__sub, .card__title, .moment__cap h3, .room__copy h3, .quote p, .facts dd, .painting figcaption b,
-.room__title b, .swatch__tag b, .makers__sig, .art__years, .float__tag, .card__num {
-  font-weight: 430; letter-spacing: -0.02em;
-}
-.quote p { letter-spacing: -0.025em; line-height: 1.22; }
-em, .hero__sub, .makers__sig, .art__years, .float__tag, .card__num, .room__title b, .painting figcaption b { font-style: oblique 9deg; }
-.hero__title .wow, .float__type em, .loader__wow span:nth-child(2) i {
-  font-style: normal; font-weight: 600; font-stretch: 112%; letter-spacing: -0.03em;
-}
-.hero__title { font-size: clamp(52px, 8vw, 148px); line-height: .92; }
-.hero__title .line-inner { white-space: nowrap; }
-.h2 { line-height: .98; }
-.manifesto__text { font-size: clamp(44px, 7.6vw, 136px); line-height: 1; }
-.float__type { font-size: clamp(76px, 13vw, 260px); line-height: .86; }
-.quote__mark { font-weight: 300; }
 @media (max-width: 860px) {
   .hero__title { font-size: clamp(46px, 13.5vw, 92px); }
   .hero__title .line-inner { white-space: normal; }
   .float__type { font-size: 19vw; }
+}
+
+
+/* ---------- Typography: one consistent style ----------
+   Google Sans Flex throughout: upright, one weight, normal width.
+   Emphasis comes from colour only; labels are sentence case with normal spacing. */
+*, *::before, *::after { font-style: normal !important; font-weight: 400 !important; font-stretch: 100% !important; }
+.display, .h2, .manifesto__text, .footer__line, .float__type, .deck__title, .moments__title, .loader__wow, .spotlight__label { letter-spacing: -0.03em; }
+.lead, .hero__sub, .card__title, .moment__cap h3, .room__copy h3, .quote p, .facts dd, .swatch__tag b { letter-spacing: -0.01em; }
+.hero__title { font-size: clamp(52px, 7.4vw, 136px); line-height: .94; }
+.hero__title .line-inner { white-space: nowrap; }
+.h2 { line-height: 1; }
+.manifesto__text { font-size: clamp(44px, 7vw, 124px); line-height: 1.02; }
+.float__type { font-size: clamp(72px, 12.5vw, 240px); line-height: .9; }
+.quote p { line-height: 1.24; }
+@media (max-width: 860px) {
+  .hero__title { font-size: clamp(46px, 13.5vw, 92px); }
+  .hero__title .line-inner { white-space: normal; }
+  .manifesto__text { font-size: clamp(40px, 11vw, 72px); }
+  .float__type { font-size: 18vw; }
 }
