@@ -145,6 +145,7 @@
     gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   $$('[data-speed]').forEach(function (el) {
+    if (window.innerWidth < 861 && el.classList.contains('manifesto__swatch')) return;
     var s = parseFloat(el.getAttribute('data-speed')) || 0;
     gsap.fromTo(el, { y: function () { return s * window.innerHeight * 0.5; } }, {
       y: function () { return -s * window.innerHeight * 0.5; }, ease: 'none',
@@ -169,8 +170,16 @@
   /* ---------- Responsive, pinned chapters ---------- */
   var mm = gsap.matchMedia();
 
+  // the pinned image sequence needs room: wide and tall enough, otherwise the stacked layout
+  mm.add('(min-width: 1200px) and (min-height: 700px)', function () { buildMoments(); });
+  mm.add('(max-width: 1199px), (max-height: 699px)', function () {
+    $$('.moment').forEach(function (m) {
+      gsap.fromTo($('.moment__img', m), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: m, start: 'top 88%' } });
+      gsap.from($('.moment__cap', m), { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 75%' } });
+    });
+  });
+
   mm.add('(min-width: 861px)', function () {
-    buildMoments();
 
     /* Programme: horizontal gallery */
     var track = $('.programme__track');
@@ -217,7 +226,7 @@
       // explicit from-values: browsers shorten inset() to 3 values, which GSAP would read as left = 0 (a sideways jump)
       .fromTo('.spotlight__media', { clipPath: 'inset(8% 20% 16% 20%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'sine.inOut', immediateRender: false }, 1)
       .fromTo('.spotlight__media img', { scale: 1.14 }, { scale: 1, duration: 1.3, immediateRender: false }, 1)
-      .fromTo('.spotlight__label', { opacity: 1, y: 0 }, { opacity: 0, y: 30, duration: 0.45, immediateRender: false }, 1)
+      .fromTo('.spotlight__label', { opacity: 1, y: 0 }, { opacity: 0, y: 24, duration: 0.35, immediateRender: false }, 0.5)
       .fromTo('.spotlight__shade', { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: false }, 1.7)
       .fromTo('.spotlight__content', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power1.out' }, 1.9)
       .to({}, { duration: 0.4 }, 2.4);
@@ -258,10 +267,6 @@
       gsap.from(card, { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 90%' } });
     });
     gsap.fromTo('.spotlight__media img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.spotlight', start: 'top bottom', end: 'bottom top', scrub: true } });
-    $$('.moment').forEach(function (m) {
-      gsap.fromTo($('.moment__img', m), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: m, start: 'top 88%' } });
-      gsap.from($('.moment__cap', m), { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 60%' } });
-    });
     buildDeck();
     var stopTunnel = buildTunnel(false);
     var stop = roomInterval();
@@ -389,14 +394,16 @@
     objs.forEach(function (o, i) {
       var d = parseFloat(o.getAttribute('data-depth')) || 1, s = i % 2 ? 1 : -1;
       // y = 0 lands around the middle of the pinned phase, so the pieces frame the type there
-      tl.fromTo(o, { y: function () { return d * H() * 0.5; }, rotation: -6 * s, scale: 0.94 },
-        { y: function () { return -d * H() * 0.2; }, rotation: 4 * s, scale: 1.02, duration: 1 }, 0);
-      gsap.to(o, { yPercent: s * 5, duration: 2.8 + i * 0.35, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      // desktop: pieces travel vertically inside their side column; phones: a gentle drift within their band
+      var amp = pinned ? 1 : 0.06;
+      tl.fromTo(o, { y: function () { return d * H() * 0.5 * amp; }, rotation: -6 * s * (pinned ? 1 : 0.5), scale: 0.94 },
+        { y: function () { return -d * H() * 0.2 * amp; }, rotation: 4 * s * (pinned ? 1 : 0.5), scale: 1.02, duration: 1 }, 0);
+      gsap.to(o, { yPercent: s * (pinned ? 5 : 2), duration: 2.8 + i * 0.35, repeat: -1, yoyo: true, ease: 'sine.inOut' });
     });
     var lines = $$('.float__type .ft-line');
     tl.fromTo('.float__type', { scale: 1.12 }, { scale: 1, duration: 0.55, ease: 'power2.out' }, 0)
-      .fromTo(lines[0], { xPercent: -14 }, { xPercent: 0, duration: 0.55, ease: 'power2.out' }, 0)
-      .fromTo(lines[2], { xPercent: 14 }, { xPercent: 0, duration: 0.55, ease: 'power2.out' }, 0)
+      .fromTo(lines[0], { xPercent: -5 }, { xPercent: 0, duration: 0.55, ease: 'power2.out' }, 0)
+      .fromTo(lines[2], { xPercent: 5 }, { xPercent: 0, duration: 0.55, ease: 'power2.out' }, 0)
       .fromTo('.float__tag', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 0.45);
     if (!pinned) return function () {};
     var movers = objs.map(function (o) {
@@ -404,7 +411,7 @@
     });
     function onMove(e) {
       var mx = e.clientX / window.innerWidth - 0.5;
-      movers.forEach(function (m) { m.qx(mx * m.d * 40); });
+      movers.forEach(function (m) { m.qx(mx * m.d * 18); });
     }
     window.addEventListener('mousemove', onMove);
     return function () { window.removeEventListener('mousemove', onMove); };
@@ -436,11 +443,20 @@
       spec.forEach(function (s, i) {
         var d = s.z + state.cam;                                // depth relative to the camera (0 = focus plane)
         var far = Math.min(1, Math.max(0, (d + GAP * 3.4) / GAP)); // fade in from the dark
-        var passLimit = i === n ? 950 : (i === 0 ? 420 : 520);
+        var passLimit = i === n ? 950 : (i === 0 ? 420 : 320);
         var near = 1 - Math.min(1, Math.max(0, (d - passLimit * 0.35) / (passLimit * 0.65))); // fade as it passes
         // paintings stay dim behind the title until the walk begins
-        var intro = i === 0 ? 1 : Math.min(1, state.cam / (GAP * 0.5));
-        var o = far * near * intro;
+        var intro = i === 0 ? 1 : Math.min(1, Math.max(0, (state.cam - 400) / (GAP * 0.4)));
+        // never let a painting reach the caption bar: fade by its projected bottom edge on screen
+        var guard = 1;
+        if (i > 0 && i < n && d > -GAP) {
+          var persp = desktop ? 900 : 700, sc = persp / Math.max(60, persp - d), oy = H * 0.46;
+          var cy = H * 0.5 + s.y * H, bottom = oy + (cy + s.el.offsetHeight / 2 - oy) * sc;
+          var top = oy + (cy - s.el.offsetHeight / 2 - oy) * sc;
+          var hudTop = hud.getBoundingClientRect().top - pin.getBoundingClientRect().top - 12;
+          guard = Math.min(1, Math.max(0, (hudTop - bottom) / 50)) * Math.min(1, Math.max(0, (top - 70) / 50));
+        }
+        var o = far * near * intro * guard;
         s.el.style.zIndex = String(Math.round(5000 + d));
         s.el.style.opacity = o.toFixed(3);
         s.el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
@@ -464,7 +480,8 @@
           gsap.fromTo([tEl, mEl], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: 'power2.out', overwrite: true });
         }
       }
-      var hudOn = state.cam > GAP * 0.55 && state.cam < n * GAP + 250;
+      var lastD = spec[n].z + state.cam;
+      var hudOn = state.cam > GAP * 0.55 && lastD < 60;
       hint.style.opacity = Math.max(0, 1 - state.cam / 220).toFixed(2);
       hud.style.opacity = hudOn ? 1 : 0;
       hud.style.transition = 'opacity .5s ease';
@@ -531,15 +548,29 @@
       return im;
     });
     var idx = 0, last = { x: -999, y: -999 }, live = 0;
+    var keepOut = $$('.footer__top, .footer__line, .footer__hint, .footer__bottom');
+    function clashes(x, y, w, h) {
+      var f = footer.getBoundingClientRect(), pad = 16;
+      return keepOut.some(function (el) {
+        var r = el.getBoundingClientRect();
+        if (el.classList.contains('footer__line')) { var rr = document.createRange(); rr.selectNodeContents(el); r = rr.getBoundingClientRect(); }
+        var L = r.left - f.left - pad, T = r.top - f.top - pad, R = r.right - f.left + pad, B = r.bottom - f.top + pad;
+        return x - w / 2 < R && x + w / 2 > L && y - h / 2 < B && y + h / 2 > T;
+      });
+    }
     function spawn(x, y) {
-      if (live > 14) return;
+      if (live > 14) return false;
+      var next = pool[idx % pool.length];
+      var probeW = Math.min(200, Math.max(110, window.innerWidth * 0.12)), probeH = (next.naturalHeight / next.naturalWidth || 1.2) * probeW;
+      if (clashes(x, y, probeW, probeH)) return false;
       var im = pool[idx++ % pool.length].cloneNode();
       trail.appendChild(im); live++;
       var w = im.offsetWidth || 160, h = (im.naturalHeight / im.naturalWidth || 1) * w;
       gsap.set(im, { x: x - w / 2, y: y - h / 2, rotation: gsap.utils.random(-10, 10), scale: 0.4, opacity: 0 });
       gsap.timeline({ onComplete: function () { im.remove(); live--; } })
         .to(im, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.6)' })
-        .to(im, { y: '+=60', scale: 0.85, opacity: 0, rotation: '+=' + gsap.utils.random(-8, 8), duration: 0.9, ease: 'power2.in' }, 0.75);
+        .to(im, { y: '+=24', scale: 0.85, opacity: 0, rotation: '+=' + gsap.utils.random(-8, 8), duration: 0.9, ease: 'power2.in' }, 0.75);
+      return true;
     }
     function onMove(e) {
       var r = footer.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -550,8 +581,10 @@
     function auto() {
       var r = footer.getBoundingClientRect();
       if (r.top > window.innerHeight || r.bottom < 0) return;
-      t += 1;
-      spawn(r.width * (0.5 + 0.36 * Math.sin(t * 0.9)), r.height * (0.42 + 0.22 * Math.sin(t * 1.7)));
+      for (var k = 0; k < 10; k++) {
+        t += 1;
+        if (spawn(r.width * (0.5 + 0.36 * Math.sin(t * 0.9)), r.height * (0.5 + 0.35 * Math.sin(t * 1.7)))) break;
+      }
     }
     if (mobile) autoId = setInterval(auto, 700);
     else footer.addEventListener('mousemove', onMove);
