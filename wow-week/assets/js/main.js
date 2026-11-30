@@ -195,14 +195,29 @@
       gsap.from($('.card__body', card), { y: 30, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: card, containerAnimation: horiz, start: 'left 85%' } });
     });
 
-    /* Spotlight: window opens to full bleed */
-    gsap.timeline({ scrollTrigger: { trigger: '.spotlight', start: 'top top', end: '+=140%', pin: true, scrub: 1 } })
-      .to('.spotlight__label', { opacity: 0, scale: 0.9, duration: 0.25, ease: 'power1.in' }, 0)
-      .to('.spotlight__media', { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.inOut' }, 0)
-      .to('.spotlight__media img', { scale: 1, duration: 0.7, ease: 'power2.out' }, 0)
-      .to('.spotlight__shade', { opacity: 1, duration: 0.3 }, 0.45)
-      .fromTo('.spotlight__content', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.3 }, 0.55)
-      .to({}, { duration: 0.2 });
+    /* Spotlight: the window grows continuously from the moment it enters view,
+       then opens to full bleed while pinned. Linear easing + scrub smoothing keeps
+       the motion evenly spread over the scroll instead of bunching up. */
+    ScrollTrigger.create({ trigger: '.spotlight', start: 'top top', end: '+=180%', pin: true, anticipatePin: 1 });
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.spotlight', start: 'top bottom',
+        end: function () { return '+=' + window.innerHeight * 2.8; },
+        scrub: 1.2, invalidateOnRefresh: true
+      }
+    })
+      // approach: section scrolls into view, window already widening
+      .fromTo('.spotlight__media', { clipPath: 'inset(16% 32% 26% 32%)' }, { clipPath: 'inset(8% 20% 16% 20%)', duration: 1 }, 0)
+      .fromTo('.spotlight__media img', { scale: 1.3 }, { scale: 1.14, duration: 1 }, 0)
+      // pinned: open to full bleed
+      // explicit from-values: browsers shorten inset() to 3 values, which GSAP would read as left = 0 (a sideways jump)
+      .fromTo('.spotlight__media', { clipPath: 'inset(8% 20% 16% 20%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'sine.inOut', immediateRender: false }, 1)
+      .to('.spotlight__media img', { scale: 1, duration: 1.3 }, 1)
+      .to('.spotlight__label', { opacity: 0, y: 30, duration: 0.45 }, 1)
+      .to('.spotlight__shade', { opacity: 1, duration: 0.5 }, 1.7)
+      .fromTo('.spotlight__content', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power1.out' }, 1.9)
+      .to({}, { duration: 0.4 }, 2.4);
 
     /* Room: paintings change on the wall as you scroll */
     var pieces = $$('.room__art .piece');
