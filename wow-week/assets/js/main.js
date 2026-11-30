@@ -191,7 +191,7 @@
     });
     cards.forEach(function (card) {
       var img = $('.card__media:not(.card__media--product) img', card);
-      if (img) gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: horiz, start: 'left right', end: 'right left', scrub: true } });
+      if (img) gsap.fromTo(img, { xPercent: -3 }, { xPercent: 3, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: horiz, start: 'left right', end: 'right left', scrub: true } });
       gsap.from($('.card__body', card), { y: 30, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: card, containerAnimation: horiz, start: 'left 85%' } });
     });
 
