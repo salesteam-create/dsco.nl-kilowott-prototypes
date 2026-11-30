@@ -4,7 +4,7 @@ Static landing page for Dutch Seating Company's WOW Week, built from the design 
 Open `index.html` through any static server (for example `python3 -m http.server` in this folder).
 
 Stack: plain HTML/CSS/JS, GSAP 3.12.5 + ScrollTrigger and Lenis 1.1.13 (vendored in `assets/js`, no build step).
-Fonts: Instrument Serif + Manrope (Google Fonts).
+Font: Google Sans Flex (Google Fonts, variable: weight, width, optical size and slant axes).
 
 ## Scroll journey
 1. Loader: WOW letter reveal, curtain lifts into the hero

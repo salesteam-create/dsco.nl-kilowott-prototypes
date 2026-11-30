@@ -19,8 +19,8 @@
   --line: rgba(29, 24, 20, 0.14);
   --line-light: rgba(247, 242, 234, 0.18);
 
-  --serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
-  --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Google Sans Flex", "Helvetica Neue", Arial, sans-serif; /* display role */
+  --sans: "Google Sans Flex", "Helvetica Neue", Arial, sans-serif;  /* text role */
 
   --gutter: clamp(20px, 4vw, 64px);
   --max: 1440px;
@@ -45,6 +45,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
   overflow-x: hidden;
 }
 
@@ -768,3 +769,31 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .rm .deck__head, .rm .deck__foot, .no-js .deck__head, .no-js .deck__foot { position: static; transform: none; margin: 0 auto; }
 .rm .deck__stage, .no-js .deck__stage { position: static; width: auto; height: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 6vh auto; padding: 0 var(--gutter); }
 .rm .swatch, .no-js .swatch { position: relative; left: auto; top: auto; }
+
+
+/* ---------- Typography: Google Sans Flex ----------
+   One variable family for everything. Large display type is slightly narrowed
+   and tightly tracked; emphasis uses the slant axis; the WOW motif goes wider and heavier. */
+.display, .h2, .manifesto__text, .footer__line, .float__type, .deck__title, .moments__title, .loader__wow, .spotlight__label {
+  font-weight: 420; font-stretch: 92%; letter-spacing: -0.035em;
+}
+.lead, .hero__sub, .card__title, .moment__cap h3, .room__copy h3, .quote p, .facts dd, .painting figcaption b,
+.room__title b, .swatch__tag b, .makers__sig, .art__years, .float__tag, .card__num {
+  font-weight: 430; letter-spacing: -0.02em;
+}
+.quote p { letter-spacing: -0.025em; line-height: 1.22; }
+em, .hero__sub, .makers__sig, .art__years, .float__tag, .card__num, .room__title b, .painting figcaption b { font-style: oblique 9deg; }
+.hero__title .wow, .float__type em, .loader__wow span:nth-child(2) i {
+  font-style: normal; font-weight: 600; font-stretch: 112%; letter-spacing: -0.03em;
+}
+.hero__title { font-size: clamp(52px, 8vw, 148px); line-height: .92; }
+.hero__title .line-inner { white-space: nowrap; }
+.h2 { line-height: .98; }
+.manifesto__text { font-size: clamp(44px, 7.6vw, 136px); line-height: 1; }
+.float__type { font-size: clamp(76px, 13vw, 260px); line-height: .86; }
+.quote__mark { font-weight: 300; }
+@media (max-width: 860px) {
+  .hero__title { font-size: clamp(46px, 13.5vw, 92px); }
+  .hero__title .line-inner { white-space: normal; }
+  .float__type { font-size: 19vw; }
+}
