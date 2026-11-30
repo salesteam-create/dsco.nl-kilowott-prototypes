@@ -16,7 +16,8 @@ Font: Google Sans Flex (Google Fonts, variable: weight, width, optical size and 
 7. Casablanca Kelim spotlight: image window grows to full bleed
 8. Fabric deck: nine named DSCO swatches appear as a stack, fan out into a 3D row (a hand of cards on phones), then gather again
 9. Art exhibition (04): a pinned walk-through gallery; scrolling moves you forward through the exhibition title and past six paintings set at depth (caption and counter follow the painting in view), ending by walking into the last painting; then Walter's quote and the paintings switching on the wall above a Casablanca sofa
-10. Visit (05): "Visit the WOW Week" in giant type with DSCO furniture cutouts floating in front of and behind it, then facts, directions, contact, map, share links, footer
+10. Visit (05): "Visit the WOW Week" in giant type with DSCO furniture cutouts floating around it; eight date numerals fill in one by one; a day timeline (10:00 doors open, all day advice and delicacies, 4:00 PM happy hour, 5:00 PM close) draws as you scroll; the invitation card with details, directions, contact and map rises in 3D; share pills
+11. Footer: a trail of DSCO fabrics, paintings and furniture follows the pointer (plays by itself on phones), the theme line, a giant WOW sign-off rising from the bottom, Plan your visit and back to top
 Sticky "Plan your visit" in the header (desktop) and a bottom dock (mobile). Reduced-motion and no-JS visitors get static layouts of every chapter.
 
 ## Image sources

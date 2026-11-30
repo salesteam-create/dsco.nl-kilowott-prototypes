@@ -350,7 +350,35 @@
       </div>
       <div class="visit__inner">
 
-        <div class="visit__card" data-reveal>
+        <div class="days" aria-label="Eight days: 27 December to 3 January, daily from 10:00 AM to 5:00 PM">
+          <div class="days__head">
+            <span class="eyebrow">Eight days in Alkmaar</span>
+            <p class="days__lead">Every day of the WOW Week, from 10:00 AM to 5:00 PM.</p>
+          </div>
+          <ol class="days__row" role="list">
+            <li class="day"><span>Dec</span><b>27</b></li>
+            <li class="day"><span>Dec</span><b>28</b></li>
+            <li class="day"><span>Dec</span><b>29</b></li>
+            <li class="day"><span>Dec</span><b>30</b></li>
+            <li class="day"><span>Dec</span><b>31</b></li>
+            <li class="day"><span>Jan</span><b>01</b></li>
+            <li class="day"><span>Jan</span><b>02</b></li>
+            <li class="day"><span>Jan</span><b>03</b></li>
+          </ol>
+          <div class="dayline">
+            <div class="dayline__track"><i></i></div>
+            <ol class="dayline__stops" role="list">
+              <li><span class="dayline__time">10:00 AM</span><b>Doors open</b><span>New collections, fabrics and the art exhibition</span></li>
+              <li><span class="dayline__time">All day</span><b>Advice &amp; delicacies</b><span>Personal advice on curtains and upholstery, Alkmaar delicacies</span></li>
+              <li><span class="dayline__time">4:00 PM</span><b>Happy hour</b><span>Wine tasting, every day of the week</span></li>
+              <li><span class="dayline__time">5:00 PM</span><b>Doors close</b><span>See you tomorrow</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="invite-wrap">
+        <div class="visit__card invite">
+          <div class="invite__band" aria-hidden="true"></div>
           <div class="visit__details">
             <dl class="facts">
               <div><dt>Dates</dt><dd>Friday 27 December – Sunday 3 January</dd></div>
@@ -380,8 +408,9 @@
             <span class="visit__map-label">Luttik Oudorp 90, Alkmaar</span>
           </div>
         </div>
+        </div>
 
-        <div class="share" data-reveal>
+        <div class="share">
           <span class="eyebrow">Share the WOW Week</span>
           <a data-share="facebook" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebook</a>
           <a data-share="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
@@ -391,19 +420,29 @@
         </div>
       </div>
 
-      <footer class="footer">
+      <footer class="footer" aria-label="Footer">
+        <div class="footer__trail" aria-hidden="true"></div>
         <div class="footer__inner">
-          <p class="footer__line" data-split>In real life, everything is <em>more beautiful.</em></p>
-          <div class="footer__bottom">
-            <img src="assets/img/logo.png" alt="Dutch Seating Company" width="600" height="227" loading="lazy">
+          <div class="footer__top">
             <span>The WOW Week · 27 December – 3 January · Alkmaar</span>
-            <nav class="footer__social" aria-label="Social media">
-              <a href="https://www.instagram.com/dutch_seating_company/" target="_blank" rel="noopener">Instagram</a>
-              <a href="https://www.facebook.com/dutch.seating.company/" target="_blank" rel="noopener">Facebook</a>
-              <a href="https://nl.pinterest.com/dutchseat/" target="_blank" rel="noopener">Pinterest</a>
-              <a href="https://dsco.nl/" target="_blank" rel="noopener">dsco.nl</a>
-            </nav>
+            <a class="btn btn--light" href="#visit" data-scroll>
+              Plan your visit
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
+          <p class="footer__line" data-split>In real life, everything is <em>more beautiful.</em></p>
+          <p class="footer__hint" aria-hidden="true">Move around to bring the colours to life</p>
+        </div>
+        <div class="footer__word" aria-hidden="true"><span>W</span><span>O</span><span>W</span></div>
+        <div class="footer__bottom">
+          <img src="assets/img/logo.png" alt="Dutch Seating Company" width="600" height="227" loading="lazy">
+          <nav class="footer__social" aria-label="Social media">
+            <a href="https://www.instagram.com/dutch_seating_company/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/dutch.seating.company/" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://nl.pinterest.com/dutchseat/" target="_blank" rel="noopener">Pinterest</a>
+            <a href="https://dsco.nl/" target="_blank" rel="noopener">dsco.nl</a>
+          </nav>
+          <a class="footer__top-link" href="#top" data-scroll>Back to top ↑</a>
         </div>
       </footer>
     </section>

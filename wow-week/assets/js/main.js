@@ -247,8 +247,10 @@
     });
 
     var stopFloat = buildFloat(true);
+    buildVisit(false);
+    var stopFooter = buildFooter(false);
 
-    return function () { current = 0; stopFloat(); stopTunnel(); };
+    return function () { current = 0; stopFloat(); stopTunnel(); stopFooter(); };
   });
 
   mm.add('(max-width: 860px)', function () {
@@ -264,7 +266,9 @@
     var stopTunnel = buildTunnel(false);
     var stop = roomInterval();
     var stopFloat = buildFloat(false);
-    return function () { stop(); stopFloat(); stopTunnel(); };
+    buildVisit(true);
+    var stopFooter = buildFooter(true);
+    return function () { stop(); stopFloat(); stopTunnel(); stopFooter(); };
   });
 
   /* ---------- Header + dock ---------- */
@@ -478,6 +482,75 @@
     }
     window.addEventListener('mousemove', onMove);
     return function () { window.removeEventListener('mousemove', onMove); };
+  }
+
+
+  /* ===== Visit: eight days fill in, the day timeline draws, the invitation rises ===== */
+  function buildVisit(mobile) {
+    var days = $$('.day b');
+    gsap.to(days, {
+      backgroundSize: '100% 100%', stagger: 0.12, ease: 'none',
+      scrollTrigger: { trigger: '.days__row', start: 'top 85%', end: 'bottom 40%', scrub: 0.6 }
+    });
+    gsap.from('.day', { y: 40, opacity: 0, stagger: 0.05, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.days__row', start: 'top 90%' } });
+    var stops = $$('.dayline__stops li');
+    var line = gsap.timeline({ scrollTrigger: {
+      trigger: '.dayline', start: 'top 80%', end: mobile ? 'bottom 55%' : 'top 35%', scrub: 0.6,
+      onUpdate: function (self) {
+        stops.forEach(function (s, i) { s.classList.toggle('is-on', self.progress >= i / (stops.length - 1) - 0.02); });
+      }
+    } });
+    line.fromTo('.dayline__track i', mobile ? { scaleY: 0 } : { scaleX: 0 }, mobile ? { scaleY: 1, ease: 'none', duration: 1 } : { scaleX: 1, ease: 'none', duration: 1 }, 0);
+    stops.forEach(function (s, i) {
+      line.fromTo(s, { opacity: 0.25, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }, i / (stops.length - 1) * 0.85);
+    });
+    gsap.fromTo('.invite', { rotationX: mobile ? 18 : 32, y: mobile ? 60 : 140, scale: 0.94, opacity: 0.4 },
+      { rotationX: 0, y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.invite-wrap', start: 'top 98%', end: 'top 35%', scrub: 0.8 } });
+    gsap.from('.share > *', { y: 20, opacity: 0, stagger: 0.05, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.share', start: 'top 92%' } });
+  }
+
+  /* ===== Footer: a trail of fabrics, paintings and furniture follows the pointer ===== */
+  function buildFooter(mobile) {
+    var footer = $('.footer'), trail = $('.footer__trail');
+    var srcs = ['sw-cycas', 'art-garden', 'cut-rooker', 'sw-orient', 'kelim-texture', 'art-feeling', 'cut-dyker-chair', 'sw-raku',
+      'curtain-cycas', 'art-composition-red', 'cut-pouf', 'sw-mira', 'rug-detail', 'art-testimony', 'cut-hiphop', 'sw-spice'];
+    var pool = srcs.map(function (s) {
+      var im = new Image(); im.src = 'assets/img/' + s + '.webp'; im.alt = '';
+      if (s.indexOf('cut-') === 0) im.className = 'is-cut';
+      return im;
+    });
+    var idx = 0, last = { x: -999, y: -999 }, live = 0;
+    function spawn(x, y) {
+      if (live > 14) return;
+      var im = pool[idx++ % pool.length].cloneNode();
+      trail.appendChild(im); live++;
+      var w = im.offsetWidth || 160, h = (im.naturalHeight / im.naturalWidth || 1) * w;
+      gsap.set(im, { x: x - w / 2, y: y - h / 2, rotation: gsap.utils.random(-10, 10), scale: 0.4, opacity: 0 });
+      gsap.timeline({ onComplete: function () { im.remove(); live--; } })
+        .to(im, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.6)' })
+        .to(im, { y: '+=60', scale: 0.85, opacity: 0, rotation: '+=' + gsap.utils.random(-8, 8), duration: 0.9, ease: 'power2.in' }, 0.75);
+    }
+    function onMove(e) {
+      var r = footer.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (Math.hypot(x - last.x, y - last.y) < 95) return;
+      last = { x: x, y: y }; spawn(x, y);
+    }
+    var autoId = null, t = 0;
+    function auto() {
+      var r = footer.getBoundingClientRect();
+      if (r.top > window.innerHeight || r.bottom < 0) return;
+      t += 1;
+      spawn(r.width * (0.5 + 0.36 * Math.sin(t * 0.9)), r.height * (0.42 + 0.22 * Math.sin(t * 1.7)));
+    }
+    if (mobile) autoId = setInterval(auto, 700);
+    else footer.addEventListener('mousemove', onMove);
+
+    gsap.fromTo('.footer__word span', { yPercent: 105 }, {
+      yPercent: 0, stagger: 0.08, ease: 'none',
+      scrollTrigger: { trigger: '.footer', start: 'top 70%', end: 'bottom bottom', scrub: 0.8 }
+    });
+    gsap.from('.footer__top > *', { y: 24, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.footer', start: 'top 75%' } });
+    return function () { footer.removeEventListener('mousemove', onMove); if (autoId) clearInterval(autoId); };
   }
 
   /* ===== helpers ===== */
