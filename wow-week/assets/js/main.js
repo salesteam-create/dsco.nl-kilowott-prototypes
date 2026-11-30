@@ -64,6 +64,7 @@
 
   /* ---------- Reduced motion: show everything, no smooth scroll ---------- */
   if (reduce) {
+    document.documentElement.classList.add('rm');
     var ld = $('.loader'); if (ld) ld.remove();
     headerAndDock(null);
     roomInterval();
@@ -169,6 +170,8 @@
   var mm = gsap.matchMedia();
 
   mm.add('(min-width: 861px)', function () {
+    buildMoments();
+
     /* Programme: horizontal gallery */
     var track = $('.programme__track');
     var pin = $('.programme__pin');
@@ -219,6 +222,8 @@
       .fromTo('.spotlight__content', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power1.out' }, 1.9)
       .to({}, { duration: 0.4 }, 2.4);
 
+    buildDeck();
+
     /* Room: paintings change on the wall as you scroll */
     var pieces = $$('.room__art .piece');
     var title = $('[data-room-title]'), meta = $('[data-room-meta]'), dots = $$('.room__dots i');
@@ -240,7 +245,9 @@
       onUpdate: function (self) { show(Math.min(pieces.length - 1, Math.floor(self.progress * pieces.length))); }
     });
 
-    return function () { current = 0; };
+    var stopFloat = buildFloat(true);
+
+    return function () { current = 0; stopFloat(); };
   });
 
   mm.add('(max-width: 860px)', function () {
@@ -248,27 +255,143 @@
       gsap.from(card, { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 90%' } });
     });
     gsap.fromTo('.spotlight__media img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.spotlight', start: 'top bottom', end: 'bottom top', scrub: true } });
+    $$('.moment').forEach(function (m) {
+      gsap.fromTo($('.moment__img', m), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: m, start: 'top 88%' } });
+      gsap.from($('.moment__cap', m), { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 60%' } });
+    });
+    buildDeck();
     var stop = roomInterval();
-    return stop;
+    var stopFloat = buildFloat(false);
+    return function () { stop(); stopFloat(); };
   });
-
-  /* ---------- Materials marquee (speeds up with scroll) ---------- */
-  var row = $('[data-marquee]');
-  if (row) {
-    row.innerHTML += row.innerHTML;
-    $$('img', row).forEach(function (im, i) { if (i >= $$('img', row).length / 2) im.alt = ''; });
-    var loop = gsap.to(row, { xPercent: -50, ease: 'none', duration: 38, repeat: -1 });
-    var boost = gsap.quickTo(loop, 'timeScale', { duration: 0.6, ease: 'power2.out' });
-    lenis.on('scroll', function (e) { boost(1 + Math.min(4, Math.abs(e.velocity) * 0.12)); });
-  }
-
-  /* ---------- Visit: giant WOW drifts ---------- */
-  gsap.fromTo('[data-bigword]', { xPercent: 2 }, { xPercent: -38, ease: 'none', scrollTrigger: { trigger: '.visit', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* ---------- Header + dock ---------- */
   headerAndDock(lenis);
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+
+
+  /* ===== Moments: editorial image sequence (desktop) =====
+     The active image sits large in the centre; the previous one shrinks to a
+     thumbnail on its left, the next one waits small beside the caption. */
+  function buildMoments() {
+    var imgs = $$('.moment__img'), caps = $$('.moment__cap'), n = imgs.length;
+    var numEl = $('[data-moment-num]'), bar = $('.moments__count b');
+    function G() {
+      var W = window.innerWidth, H = window.innerHeight;
+      var main = { left: 0.38 * W, top: 0.15 * H, width: 0.29 * W, height: 0.75 * H };
+      return {
+        main: main,
+        thumb: { left: main.left - 0.088 * W, top: main.top, width: 0.068 * W, height: 0.085 * W },
+        next: { left: main.left + main.width + 0.035 * W, top: main.top + main.height - 0.125 * W, width: 0.1 * W, height: 0.125 * W },
+        enter: { left: main.left + main.width / 2 - 0.08 * W, top: H - 0.07 * W, width: 0.16 * W, height: 0.2 * W }
+      };
+    }
+    function box(k, extra) {
+      var o = {
+        left: function () { return G()[k].left; }, top: function () { return G()[k].top; },
+        width: function () { return G()[k].width; }, height: function () { return G()[k].height; }
+      };
+      for (var p in extra) o[p] = extra[p];
+      return o;
+    }
+    var T0 = 1.3, STEP = 1.2;
+    var tl = gsap.timeline({
+      defaults: { ease: 'power2.inOut', duration: 1 },
+      scrollTrigger: {
+        trigger: '.moments', start: 'top top', end: function () { return '+=' + window.innerHeight * 3.6; },
+        pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: function (self) {
+          var t = self.progress * tl.duration(), idx = 0;
+          for (var i = 0; i < n - 1; i++) if (t > T0 + i * STEP + 0.5) idx = i + 1;
+          numEl.textContent = '0' + (idx + 1);
+          gsap.set(bar, { scaleX: (idx + 1) / n });
+        }
+      }
+    });
+    gsap.set(caps, { opacity: 0 });
+    tl.fromTo(imgs[0], box('enter', { opacity: 1 }), box('main'), 0)
+      .fromTo(caps[0], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.55)
+      .fromTo(imgs[1], box('next', { opacity: 0, y: 40 }), { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.6);
+    for (var k = 2; k < n; k++) gsap.set(imgs[k], { opacity: 0 });
+    for (var i = 0; i < n - 1; i++) {
+      var t = T0 + i * STEP;
+      tl.to(imgs[i], box('thumb'), t)
+        .to(imgs[i + 1], box('main'), t)
+        .to(caps[i], { opacity: 0, y: -20, duration: 0.4, ease: 'power1.in' }, t)
+        .fromTo(caps[i + 1], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, t + 0.55);
+      if (i > 0) tl.to(imgs[i - 1], { opacity: 0, scale: 0.85, duration: 0.5 }, t);
+      if (i + 2 < n) tl.fromTo(imgs[i + 2], box('next', { opacity: 0, y: 40 }), { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, t + 0.6);
+    }
+    tl.to({}, { duration: 0.5 });
+  }
+
+  /* ===== Fabric deck: a stack of swatch cards fans out into a 3D row ===== */
+  function buildDeck() {
+    var cards = $$('.swatch'), n = cards.length;
+    function spacing() {
+      var cw = cards[0].offsetWidth, W = window.innerWidth, gut = W < 861 ? 16 : 0.05 * W;
+      return Math.min(cw * 0.5, (W - 2 * gut - cw) / (n - 1));
+    }
+    var tilt = function (i) { return (i % 2 ? 1 : -1) * (2 + (i % 3)); };
+    gsap.from('.deck__head > *', { y: 30, opacity: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.deck', start: 'top 65%' } });
+    var tl = gsap.timeline({
+      scrollTrigger: { trigger: '.deck', start: 'top top', end: '+=260%', pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 }
+    });
+    var mobile = window.innerWidth < 861;
+    cards.forEach(function (c, i) {
+      var k = i - (n - 1) / 2;
+      if (mobile) {
+        // phones: fan the cards like a hand of cards around a pivot below the deck
+        gsap.set(c, { transformOrigin: '50% 190%' });
+        tl.fromTo(c, { rotationZ: tilt(i) * 0.6, y: -i * 2, scale: 0.15, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.6, ease: 'power2.out' }, (n - 1 - i) * 0.025)
+          .to(c, { rotationZ: k * 6.5, y: 0, duration: 1, ease: 'power3.inOut' }, 0.85)
+          .to(c, { rotationZ: k * 4.5, duration: 1.3, ease: 'sine.inOut' }, 2)
+          .to(c, { rotationZ: tilt(i) * 0.6, y: -i * 2, duration: 0.9, ease: 'power3.inOut' }, 3.45);
+        return;
+      }
+      tl.fromTo(c, { x: 0, y: -i * 2, z: -i * 3, rotationZ: tilt(i), rotationY: 0, scale: 0.15, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.6, ease: 'power2.out' }, (n - 1 - i) * 0.025)
+        .to(c, { x: function () { return k * spacing(); }, y: 0, z: -Math.abs(k) * 40, rotationZ: 0, rotationY: -42, duration: 1, ease: 'power3.inOut' }, 0.85)
+        .to(c, { x: function () { return k * spacing() * 0.94; }, rotationY: 42, duration: 1.3, ease: 'sine.inOut' }, 2)
+        .to(c, { x: 0, y: -i * 2, z: -i * 3, rotationY: 0, rotationZ: tilt(i), duration: 0.9, ease: 'power3.inOut' }, 3.45);
+    });
+    tl.fromTo('.deck__foot', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 1.2)
+      .to({}, { duration: 0.3 });
+  }
+
+  /* ===== Visit opener: furniture floats in front of and behind big type ===== */
+  function buildFloat(pinned) {
+    var objs = $$('.obj'), H = function () { return window.innerHeight; };
+    if (pinned) ScrollTrigger.create({ trigger: '.float', start: 'top top', end: '+=110%', pin: true, anticipatePin: 1 });
+    var st = pinned
+      ? { trigger: '.float', start: 'top bottom', end: function () { return '+=' + window.innerHeight * 2.1; }, scrub: 1, invalidateOnRefresh: true }
+      : { trigger: '.float', start: 'top bottom', end: 'bottom top', scrub: 1 };
+    var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: st });
+    objs.forEach(function (o, i) {
+      var d = parseFloat(o.getAttribute('data-depth')) || 1, s = i % 2 ? 1 : -1;
+      // y = 0 lands around the middle of the pinned phase, so the pieces frame the type there
+      tl.fromTo(o, { y: function () { return d * H() * 0.5; }, rotation: -6 * s, scale: 0.94 },
+        { y: function () { return -d * H() * 0.2; }, rotation: 4 * s, scale: 1.02, duration: 1 }, 0);
+      gsap.to(o, { yPercent: s * 5, duration: 2.8 + i * 0.35, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    });
+    var lines = $$('.float__type .ft-line');
+    tl.fromTo('.float__type', { scale: 1.12 }, { scale: 1, duration: 0.55, ease: 'power2.out' }, 0)
+      .fromTo(lines[0], { xPercent: -14 }, { xPercent: 0, duration: 0.55, ease: 'power2.out' }, 0)
+      .fromTo(lines[2], { xPercent: 14 }, { xPercent: 0, duration: 0.55, ease: 'power2.out' }, 0)
+      .fromTo('.float__tag', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 0.45);
+    if (!pinned) return function () {};
+    var movers = objs.map(function (o) {
+      return { d: parseFloat(o.getAttribute('data-depth')) || 1, qx: gsap.quickTo(o, 'x', { duration: 1.2, ease: 'power3.out' }) };
+    });
+    function onMove(e) {
+      var mx = e.clientX / window.innerWidth - 0.5;
+      movers.forEach(function (m) { m.qx(mx * m.d * 40); });
+    }
+    window.addEventListener('mousemove', onMove);
+    return function () { window.removeEventListener('mousemove', onMove); };
+  }
 
   /* ===== helpers ===== */
   function headerAndDock() {

@@ -10,17 +10,17 @@ Fonts: Instrument Serif + Manrope (Google Fonts).
 1. Loader: WOW letter reveal, curtain lifts into the hero
 2. Hero: headline, theme line, dates, hours, location and both CTAs above the fold
 3. Theme: "In real life, everything is more beautiful" lights up word by word, fabric swatches drift in parallax
-4. Introduction (01) with masked image reveals
+4. The week (01): pinned editorial sequence; the active image sits large, the previous one shrinks to a thumbnail, the next waits beside the caption
 5. Style makers (02): Chris Kulhan & Walter Wuis
 6. Programme (03): nine experiences in a pinned horizontal gallery (vertical stack on mobile)
-7. Casablanca Kelim spotlight: image window opens to full bleed, WOW prices noted subtly
-8. Materials marquee (speeds up with scroll)
-9. Art exhibition (04): framed gallery, Walter's quote, then paintings switch on the wall above a Casablanca sofa as you scroll
-10. Visit (05): facts, directions, contact, map, share links, footer
-Sticky "Plan your visit" in the header (desktop) and a bottom dock (mobile). Reduced-motion users get a static page.
+7. Casablanca Kelim spotlight: image window grows to full bleed
+8. Fabric deck: nine named DSCO swatches appear as a stack, fan out into a 3D row (a hand of cards on phones), then gather again
+9. Art exhibition (04): framed gallery, Walter's quote, paintings switch on the wall above a Casablanca sofa
+10. Visit (05): "Visit the WOW Week" in giant type with DSCO furniture cutouts floating in front of and behind it, then facts, directions, contact, map, share links, footer
+Sticky "Plan your visit" in the header (desktop) and a bottom dock (mobile). Reduced-motion and no-JS visitors get static layouts of every chapter.
 
 ## Image sources
-- dsco.nl: all furniture, fabric, rug, showroom, owner and workshop imagery
+- dsco.nl: all furniture, fabric, rug, showroom, owner and workshop imagery, the swatch cards and the furniture cutouts (backgrounds removed for the Visit opener)
 - Yura Harutyunyan's own site: the six paintings (titles and years as listed there)
 - Unsplash: `taste.webp` and `wine.webp` are stand-ins; dsco.nl has no food or wine photography
 

@@ -99,22 +99,32 @@
       </div>
     </section>
 
-    <!-- 2. INTRODUCTION -->
-    <section class="intro" id="intro" aria-labelledby="intro-title">
-      <div class="intro__text">
-        <span class="chapter eyebrow" data-reveal>01 · The week</span>
-        <h2 class="h2" id="intro-title" data-split>A week of colour, texture and craft</h2>
-        <p class="body-l" data-reveal>During the WOW Week, Dutch Seating Company opens its showroom for a week of inspiration, craftsmanship, and personal advice. Meet the owners and style makers, discover new collections, enjoy Alkmaar delicacies and wine, and experience how colour, texture, and design come together in real life.</p>
-        <a class="link-u" href="#programme" data-scroll data-reveal>See what's on</a>
-      </div>
-      <div class="intro__media">
-        <div class="frame frame--tall" data-img-reveal>
-          <img src="assets/img/interior-eclectic.webp" alt="Eclectic interior with a patchwork armchair, warm lamp light and art on a deep red wall" width="800" height="1200" loading="lazy" data-inner-parallax>
+    <!-- 2. INTRODUCTION: editorial image sequence -->
+    <section class="moments" id="intro" aria-labelledby="intro-title">
+      <div class="moments__pin">
+        <div class="moments__intro">
+          <span class="chapter eyebrow" data-reveal>01 · The week</span>
+          <h2 class="h2 moments__title" id="intro-title" data-split>A week of colour, texture and craft</h2>
+          <p class="moments__lead" data-reveal>During the WOW Week, Dutch Seating Company opens its showroom for a week of inspiration, craftsmanship, and personal advice. Meet the owners and style makers, discover new collections, enjoy Alkmaar delicacies and wine, and experience how colour, texture, and design come together in real life.</p>
         </div>
-        <div class="frame frame--small" data-speed="0.18" data-img-reveal>
-          <img src="assets/img/showroom-lounge.webp" alt="Showroom lounge with a dark velvet sofa, patterned ottoman and natural daylight" width="1200" height="800" loading="lazy">
-        </div>
-        <div class="caption" data-reveal><span>The showroom, styled for the week</span><span>Alkmaar</span></div>
+        <div class="moments__count" aria-hidden="true"><span data-moment-num>01</span><i><b></b></i><span>04</span></div>
+
+        <article class="moment">
+          <figure class="moment__img"><img src="assets/img/interior-eclectic.webp" alt="Eclectic showroom interior with a patchwork armchair and warm lamplight" width="800" height="1200" loading="lazy"></figure>
+          <div class="moment__cap"><span class="eyebrow">01 · The showroom</span><h3>Step inside</h3><p>A week of inspiration, craftsmanship and personal advice in our Alkmaar showroom.</p></div>
+        </article>
+        <article class="moment">
+          <figure class="moment__img"><img src="assets/img/fabrics-hang.webp" alt="Colourful upholstery and curtain fabrics hanging in the showroom" width="1340" height="1017" loading="lazy"></figure>
+          <div class="moment__cap"><span class="eyebrow">02 · Fabrics</span><h3>Touch every fabric</h3><p>Discover the new collections and get personal advice on curtains and upholstery.</p></div>
+        </article>
+        <article class="moment">
+          <figure class="moment__img"><img src="assets/img/moodboard-flatlay.webp" alt="Moodboard with fabric swatches, colour samples and interior images" width="1600" height="800" loading="lazy"></figure>
+          <div class="moment__cap"><span class="eyebrow">03 · Together</span><h3>Create, taste, talk</h3><p>Moodboard workshops, Alkmaar delicacies, and happy hour with wine tasting from 4:00 PM.</p></div>
+        </article>
+        <article class="moment">
+          <figure class="moment__img"><img src="assets/img/dyker-interior.webp" alt="Olive Dyker sofa in an eclectic interior with Bauhaus prints and a graphic rug" width="1254" height="1254" loading="lazy"></figure>
+          <div class="moment__cap"><span class="eyebrow">04 · In real life</span><h3>See it come together</h3><p>Experience how colour, texture and design come together, the way photos never quite can.</p><a class="link-u" href="#programme" data-scroll>See what's on</a></div>
+        </article>
       </div>
     </section>
 
@@ -209,14 +219,25 @@
       </div>
     </section>
 
-    <!-- Materials marquee -->
-    <section class="marquee" aria-label="Materials">
-      <div class="marquee__row" data-marquee>
-        <div class="marquee__item">Velvet <span class="marquee__chip"><img src="assets/img/curtain-cycas.webp" alt="" loading="lazy" width="1200" height="1200"></span></div>
-        <div class="marquee__item">Kelim <span class="marquee__chip"><img src="assets/img/kelim-texture.webp" alt="" loading="lazy" width="1000" height="980"></span></div>
-        <div class="marquee__item">Hand-tufted wool <span class="marquee__chip"><img src="assets/img/rug-detail.webp" alt="" loading="lazy" width="1000" height="500"></span></div>
-        <div class="marquee__item">Patchwork <span class="marquee__chip"><img src="assets/img/curtain-patchwork.webp" alt="" loading="lazy" width="500" height="808"></span></div>
-        <div class="marquee__item">Colour <span class="marquee__chip"><img src="assets/img/fabrics-samples.webp" alt="" loading="lazy" width="1000" height="666"></span></div>
+    <!-- Fabric deck -->
+    <section class="deck" aria-labelledby="deck-title">
+      <div class="deck__pin">
+        <div class="deck__head">
+          <span class="eyebrow">Feel it in real life</span>
+          <h2 class="deck__title" id="deck-title">Every fabric, <em>in your hands</em></h2>
+        </div>
+        <ul class="deck__stage" role="list">
+          <li class="swatch"><img src="assets/img/sw-cycas.webp" alt="Cycas fabric" width="480" height="640" loading="lazy"><span class="swatch__tag"><b>Cycas</b>Nobilis</span></li>
+          <li class="swatch"><img src="assets/img/sw-flora.webp" alt="Flora fabric" width="480" height="640" loading="lazy"><span class="swatch__tag"><b>Flora</b>Floral velvet</span></li>
+          <li class="swatch"><img src="assets/img/sw-spice.webp" alt="Iliv Spice fabric" width="480" height="640" loading="lazy"><span class="swatch__tag"><b>Iliv Spice</b>Kelim print</span></li>
+          <li class="swatch"><img src="assets/img/sw-orient.webp" alt="Orient Express fabric" width="480" height="640" loading="lazy"><span class="swatch__tag"><b>Orient Express</b>Casal</span></li>
+          <li class="swatch"><img src="assets/img/sw-raku.webp" alt="Raku Patchwork fabric" width="480" height="640" loading="lazy"><span class="swatch__tag"><b>Raku Patchwork</b>Designers Guild</span></li>
+          <li class="swatch"><img src="assets/img/sw-mira.webp" alt="Mira fabric" width="480" height="640" loading="lazy"><span class="swatch__tag"><b>Mira</b>Nobilis</span></li>
+          <li class="swatch"><img src="assets/img/sw-maroc.webp" alt="Maroc Amber fabric" width="480" height="640" loading="lazy"><span class="swatch__tag"><b>Maroc Amber</b>Moroccan design</span></li>
+          <li class="swatch"><img src="assets/img/sw-terra.webp" alt="Terra fabric" width="480" height="640" loading="lazy"><span class="swatch__tag"><b>Terra</b>Recycled corduroy</span></li>
+          <li class="swatch"><img src="assets/img/sw-carres.webp" alt="Carrés Ombrés fabric" width="480" height="640" loading="lazy"><span class="swatch__tag"><b>Carrés Ombrés</b>Designers Guild</span></li>
+        </ul>
+        <p class="deck__foot">New fabric collections and personal curtain advice, every day of the WOW Week. Collections from Designers Guild, Nobilis, Romo, Casal and more.</p>
       </div>
     </section>
 
@@ -302,13 +323,24 @@
 
     <!-- 6. VISIT -->
     <section class="visit" id="visit" aria-labelledby="visit-title">
-      <div class="visit__bigword" aria-hidden="true" data-bigword>W<em>O</em>W W<em>O</em>W</div>
-      <div class="visit__inner">
-        <div class="visit__head">
-          <span class="chapter eyebrow" data-reveal>05 · Plan your visit</span>
-          <h2 class="h2" id="visit-title" data-split>Visit the <em>WOW</em> Week</h2>
+      <div class="float">
+        <div class="float__pin">
+          <span class="float__label chapter eyebrow">05 · Plan your visit</span>
+          <img class="obj obj--1 obj--back" data-depth="0.6" src="assets/img/cut-rooker.webp" alt="" width="758" height="697" loading="lazy">
+          <img class="obj obj--2 obj--front" data-depth="1.3" src="assets/img/cut-dyker-chair.webp" alt="" width="571" height="820" loading="lazy">
+          <img class="obj obj--3 obj--back" data-depth="0.8" src="assets/img/cut-table.webp" alt="" width="605" height="707" loading="lazy">
+          <img class="obj obj--4 obj--front" data-depth="1.1" src="assets/img/cut-pouf.webp" alt="" width="820" height="556" loading="lazy">
+          <img class="obj obj--5 obj--front" data-depth="1.2" src="assets/img/cut-hiphop.webp" alt="" width="802" height="710" loading="lazy">
+          <img class="obj obj--6 obj--back" data-depth="0.5" src="assets/img/cut-dyker20.webp" alt="" width="638" height="706" loading="lazy">
+          <h2 class="float__type" id="visit-title">
+            <span class="ft-line">Visit</span>
+            <span class="ft-line">the <em>WOW</em></span>
+            <span class="ft-line">Week</span>
+          </h2>
+          <p class="float__tag">In real life, everything is more beautiful. Come and see for yourself.</p>
         </div>
-        <p class="visit__tagline" data-reveal>In real life, everything is more beautiful. Come and see for yourself.</p>
+      </div>
+      <div class="visit__inner">
 
         <div class="visit__card" data-reveal>
           <div class="visit__details">
