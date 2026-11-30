@@ -395,7 +395,7 @@
       var d = parseFloat(o.getAttribute('data-depth')) || 1, s = i % 2 ? 1 : -1;
       // y = 0 lands around the middle of the pinned phase, so the pieces frame the type there
       // desktop: pieces travel vertically inside their side column; phones: a gentle drift within their band
-      var amp = pinned ? 1 : 0.06;
+      var amp = pinned ? 1 : 0.02;
       tl.fromTo(o, { y: function () { return d * H() * 0.5 * amp; }, rotation: -6 * s * (pinned ? 1 : 0.5), scale: 0.94 },
         { y: function () { return -d * H() * 0.2 * amp; }, rotation: 4 * s * (pinned ? 1 : 0.5), scale: 1.02, duration: 1 }, 0);
       gsap.to(o, { yPercent: s * (pinned ? 5 : 2), duration: 2.8 + i * 0.35, repeat: -1, yoyo: true, ease: 'sine.inOut' });
