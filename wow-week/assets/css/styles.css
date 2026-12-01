@@ -911,13 +911,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   filter: drop-shadow(0 28px 34px rgba(32,32,32,.16));
 }
 /* left column 0-22%, right column 78-100%: the text column in between stays clear */
-.hf--1 { width: 14vw;  left: 3%;   top: 14%; }
-.hf--2 { width: 7vw;   left: 15%;  top: 49%; }
-.hf--3 { width: 9.5vw; left: 3%;   top: 58%; }
-.hf--4 { width: 5.5vw; right: 16%; top: 12%; }
-.hf--5 { width: 9vw;   right: 3%;  top: 21%; }
-.hf--6 { width: 12vw;  right: 4%;  top: 58%; }
-.hf--7 { width: 8vw;   right: 14%; top: 38%; }
+/* left column ~5-26%, right column ~74-96%: the headline (about 29-71%) stays clear */
+.hf--1 { width: 16vw;   left: 6%;   top: 13%; }
+.hf--2 { width: 8vw;    left: 18%;  top: 47%; }
+.hf--3 { width: 11vw;   left: 5%;   top: 57%; }
+.hf--4 { width: 6vw;    right: 20%; top: 11%; }
+.hf--5 { width: 10.5vw; right: 4%;  top: 20%; }
+.hf--6 { width: 13.5vw; right: 6%;  top: 57%; }
+.hf--7 { width: 9vw;    right: 17%; top: 36%; }
 /* depth of field: the far pieces sit slightly softer */
 .hf--1, .hf--4 { filter: blur(.6px) drop-shadow(0 24px 30px rgba(32,32,32,.14)); }
 
@@ -929,16 +930,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero__content a { pointer-events: auto; }
 .hero__content > * { max-width: min(54vw, 960px); }
 .hero__eyebrow { color: var(--muted); margin: 0 0 20px; }
-.hero__title { font-size: clamp(50px, 7.1vw, 136px); line-height: .95; margin: 0; }
+.hero__title { font-size: clamp(46px, 6.2vw, 124px); line-height: .95; margin: 0; }
 .hero__title .line-inner { white-space: nowrap; }
 .hero__title .wow { color: var(--ochre); }
 .hero__sub { margin: 20px 0 0; font-size: clamp(20px, 1.9vw, 32px); line-height: 1.2; color: var(--ink-soft); }
-.hero__copy { margin: 16px 0 0; max-width: min(34em, 54vw); font-size: 15px; line-height: 1.65; color: var(--ink-soft); }
+.hero__copy { margin: 16px 0 0; max-width: min(34em, 40vw); font-size: 15px; line-height: 1.65; color: var(--ink-soft); }
 .hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 .hero__ctas .btn--ghost { color: var(--ink); }
-.hero__theme { opacity: 0; }
+.hero__statement .line { padding-bottom: .16em; margin-bottom: -.16em; }
 .hero__kicker { color: var(--muted); margin: 0 0 24px; }
-.hero__statement { margin: 0; max-width: min(14ch, 56vw); font-size: clamp(42px, 6.1vw, 116px); line-height: 1.02; letter-spacing: -0.03em; }
+.hero__statement { margin: 0; max-width: 36vw; font-size: clamp(40px, 4.7vw, 96px); line-height: 1.04; letter-spacing: -0.03em; }
 .hero__statement em { color: var(--ochre); }
 .hero__facts {
   position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 3.5vh;
@@ -951,12 +952,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (max-width: 860px) {
   .hero__pin { min-height: 560px; }
-  .hf { width: min(24vw, 12vh) !important; }
-  .hf--1 { left: 5%; top: 9%; }
-  .hf--3 { left: 38%; top: 10%; }
-  .hf--6 { right: 5%; top: 11%; }
+  .hf { width: min(29vw, 14vh) !important; }
+  .hf--1 { left: 3%; top: 9%; }
+  .hf--3 { left: 36%; top: 10%; }
+  .hf--6 { right: 3%; top: 11%; }
   .hf--2, .hf--4, .hf--5, .hf--7 { display: none; }
-  .hero__content, .hero__theme { padding: calc(10vh + min(24vw, 12vh) + 16px) var(--gutter) 150px; }
+  .hero__content, .hero__theme { padding: calc(10vh + min(29vw, 14vh) + 12px) var(--gutter) 150px; }
   .hero__content > * { max-width: 100%; }
   .hero__title { font-size: clamp(42px, 13vw, 92px); }
   .hero__title .line-inner { white-space: normal; }
@@ -980,7 +981,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .rm .hero__content, .rm .hero__theme, .no-js .hero__content, .no-js .hero__theme { position: static; opacity: 1; padding: 0 var(--gutter) 8vh; }
 .rm .hero__facts, .no-js .hero__facts { position: static; margin: 0 var(--gutter); }
 .rm .hf, .no-js .hf { display: none; }
-.rm .hero__statement .word { opacity: 1; }
+.rm .hero__statement .word, .rm .hero__kicker { opacity: 1; transform: none !important; }
 @media (max-width: 860px) and (max-height: 620px) {
   .hero__eyebrow { display: none; }
 }

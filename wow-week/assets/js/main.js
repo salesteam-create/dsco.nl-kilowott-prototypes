@@ -96,7 +96,7 @@
   gsap.set('[data-hero]', { y: 30, opacity: 0 });
   gsap.set('.hero__fact', { y: 20, opacity: 0 });
   gsap.set('.hero__title .line-inner', { yPercent: 110 });
-  var heroWords = splitWords($('[data-hero-words]'), false);
+  var heroWords = splitWords($('[data-hero-words]'), true); // each word in its own mask, for a clean rise
   var hfs = $$('.hf');
   // visible but soft from the start, so colour shows through the letters of WOW
   gsap.set(hfs, { opacity: 0.85, scale: 1.9, filter: 'blur(14px)' });
@@ -302,9 +302,23 @@
   /* ===== Hero: the headline gives way to the theme while the furniture frames both ===== */
   function buildHero(mobile) {
     var H = function () { return window.innerHeight; };
+    // The theme line is a timed reveal (not scrubbed): once the headline has lifted away the words
+    // rise one after another from behind a clean edge; scrolling back reverses it.
+    gsap.set(heroWords, { yPercent: 115, opacity: 0 });
+    gsap.set('.hero__kicker', { y: 16, opacity: 0 });
+    var reveal = gsap.timeline({ paused: true })
+      .to('.hero__kicker', { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0)
+      .to(heroWords, { yPercent: 0, opacity: 1, duration: 1.15, stagger: 0.07, ease: 'expo.out' }, 0.08);
+    var shown = false;
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: mobile ? '+=110%' : '+=150%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true }
+      scrollTrigger: {
+        trigger: '.hero', start: 'top top', end: mobile ? '+=110%' : '+=150%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: function (self) {
+          if (!shown && self.progress > 0.42) { shown = true; reveal.timeScale(1).play(); }
+          else if (shown && self.progress < 0.34) { shown = false; reveal.timeScale(1.6).reverse(); }
+        }
+      }
     });
     hfs.forEach(function (el, i) {
       var d = parseFloat(el.getAttribute('data-depth')) || 1, s = el.classList.contains('hf--r') ? 1 : -1;
@@ -315,9 +329,7 @@
     });
     tl.fromTo('.hero__content', { y: 0, opacity: 1 }, { y: -50, opacity: 0, duration: 0.36, immediateRender: false }, 0.02)
       .fromTo('.hero__facts', { y: 0, opacity: 1 }, { y: 20, opacity: 0, duration: 0.28, immediateRender: false }, 0.02)
-      .fromTo('.hero__theme', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.24, immediateRender: false }, 0.42)
-      .fromTo(heroWords, { opacity: 0.12 }, { opacity: 1, stagger: 0.05, duration: 0.2, immediateRender: false }, 0.5)
-      .to({}, { duration: 0.12 });
+      .to({}, { duration: 0.45 }, 0.5);
     if (mobile) return function () {};
     var movers = hfs.map(function (el) {
       return { d: parseFloat(el.getAttribute('data-depth')) || 1, q: gsap.quickTo(el, 'xPercent', { duration: 1.2, ease: 'power3.out' }) };
