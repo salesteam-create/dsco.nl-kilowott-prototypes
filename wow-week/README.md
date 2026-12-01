@@ -6,19 +6,15 @@ Open `index.html` through any static server (for example `python3 -m http.server
 Stack: plain HTML/CSS/JS, GSAP 3.12.5 + ScrollTrigger and Lenis 1.1.13 (vendored in `assets/js`, no build step).
 Font: Google Sans Flex (Google Fonts, variable: weight, width, optical size and slant axes).
 
-## Scroll journey
-1. Loader: WOW letter reveal, curtain lifts into the hero
-2. Hero: headline, theme line, dates, hours, location and both CTAs above the fold
-3. Theme: "In real life, everything is more beautiful" lights up word by word, fabric swatches drift in parallax
-4. The week (01): pinned editorial sequence; the active image sits large, the previous one shrinks to a thumbnail, the next waits beside the caption
-5. Style makers (02): Chris Kulhan & Walter Wuis
-6. Programme (03): nine experiences in a pinned horizontal gallery (vertical stack on mobile)
-7. Casablanca Kelim spotlight: image window grows to full bleed
-8. Fabric deck: nine named DSCO swatches appear as a stack, fan out into a 3D row (a hand of cards on phones), then gather again
-9. Art exhibition (04): a pinned walk-through gallery; scrolling moves you forward through the exhibition title and past six paintings set at depth (caption and counter follow the painting in view), ending by walking into the last painting; then Walter's quote and the paintings switching on the wall above a Casablanca sofa
-10. Visit (05): "Visit the WOW Week" in giant type with DSCO furniture cutouts floating around it; eight date numerals fill in one by one; a day timeline (10:00 doors open, all day advice and delicacies, 4:00 PM happy hour, 5:00 PM close) draws as you scroll; the invitation card with details, directions, contact and map rises in 3D; share pills
-11. Footer: a trail of DSCO fabrics, paintings and furniture follows the pointer (plays by itself on phones), the theme line, a giant WOW sign-off rising from the bottom, Plan your visit and back to top
-Sticky "Plan your visit" in the header (desktop) and a bottom dock (mobile). Reduced-motion and no-JS visitors get static layouts of every chapter.
+## Scroll journey (the brief's six sections)
+1. Hero: loader into the hero; headline, theme line, dates, hours, location and both CTAs above the fold
+2. Introduction (01): pinned editorial image sequence; the active image sits large, the previous one shrinks to a thumbnail, the next waits beside the caption (stacked layout below 1200x700)
+3. Meet the style makers (02): Chris Kulhan & Walter Wuis
+4. What to experience (03): nine experiences in a pinned horizontal gallery (vertical stack on mobile)
+5. Art exhibition (04): walk-through 3D gallery of six paintings ending inside the last one, Walter's quote, link to the artist, and the paintings switching on the wall above a Casablanca sofa (interior context)
+6. Visit information (05): "Visit the WOW Week" in giant type with DSCO furniture floating around it, then the invitation card with dates, hours, location, hosts, directions, contact, map and share links
+Footer: compact sign-off with a pointer trail of DSCO fabrics, paintings and furniture and a WOW wordmark.
+Sticky "Plan your visit" in the header (desktop) and a bottom dock (mobile). Reduced-motion and no-JS visitors get static layouts.
 
 ## Image sources
 - dsco.nl: all furniture, fabric, rug, showroom, owner and workshop imagery, the swatch cards and the furniture cutouts (backgrounds removed for the Visit opener)

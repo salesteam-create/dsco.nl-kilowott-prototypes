@@ -145,7 +145,6 @@
     gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   $$('[data-speed]').forEach(function (el) {
-    if (window.innerWidth < 861 && el.classList.contains('manifesto__swatch')) return;
     var s = parseFloat(el.getAttribute('data-speed')) || 0;
     gsap.fromTo(el, { y: function () { return s * window.innerHeight * 0.5; } }, {
       y: function () { return -s * window.innerHeight * 0.5; }, ease: 'none',
@@ -153,17 +152,11 @@
     });
   });
 
-  /* ---------- Word-by-word scrub (manifesto + quote) ---------- */
+  /* ---------- Word-by-word scrub (Walter's quote) ---------- */
   scrubSets.forEach(function (set) {
-    var isManifesto = set.el.classList.contains('manifesto__text');
     gsap.to(set.words, {
       opacity: 1, stagger: 0.1, ease: 'none',
-      scrollTrigger: {
-        trigger: isManifesto ? '.manifesto' : set.el,
-        start: isManifesto ? 'top 60%' : 'top 80%',
-        end: isManifesto ? 'bottom 75%' : 'bottom 45%',
-        scrub: true
-      }
+      scrollTrigger: { trigger: set.el, start: 'top 80%', end: 'bottom 45%', scrub: true }
     });
   });
 
@@ -207,31 +200,6 @@
       gsap.from($('.card__body', card), { y: 30, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: card, containerAnimation: horiz, start: 'left 85%' } });
     });
 
-    /* Spotlight: the window grows continuously from the moment it enters view,
-       then opens to full bleed while pinned. Linear easing + scrub smoothing keeps
-       the motion evenly spread over the scroll instead of bunching up. */
-    ScrollTrigger.create({ trigger: '.spotlight', start: 'top top', end: '+=180%', pin: true, anticipatePin: 1 });
-    gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: '.spotlight', start: 'top bottom',
-        end: function () { return '+=' + window.innerHeight * 2.8; },
-        scrub: 1.2, invalidateOnRefresh: true
-      }
-    })
-      // approach: section scrolls into view, window already widening
-      .fromTo('.spotlight__media', { clipPath: 'inset(16% 32% 26% 32%)' }, { clipPath: 'inset(8% 20% 16% 20%)', duration: 1 }, 0)
-      .fromTo('.spotlight__media img', { scale: 1.3 }, { scale: 1.14, duration: 1 }, 0)
-      // pinned: open to full bleed
-      // explicit from-values: browsers shorten inset() to 3 values, which GSAP would read as left = 0 (a sideways jump)
-      .fromTo('.spotlight__media', { clipPath: 'inset(8% 20% 16% 20%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'sine.inOut', immediateRender: false }, 1)
-      .fromTo('.spotlight__media img', { scale: 1.14 }, { scale: 1, duration: 1.3, immediateRender: false }, 1)
-      .fromTo('.spotlight__label', { opacity: 1, y: 0 }, { opacity: 0, y: 24, duration: 0.35, immediateRender: false }, 0.5)
-      .fromTo('.spotlight__shade', { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: false }, 1.7)
-      .fromTo('.spotlight__content', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power1.out' }, 1.9)
-      .to({}, { duration: 0.4 }, 2.4);
-
-    buildDeck();
     var stopTunnel = buildTunnel(true);
 
     /* Room: paintings change on the wall as you scroll */
@@ -266,8 +234,6 @@
     $$('.card').forEach(function (card) {
       gsap.from(card, { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 90%' } });
     });
-    gsap.fromTo('.spotlight__media img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.spotlight', start: 'top bottom', end: 'bottom top', scrub: true } });
-    buildDeck();
     var stopTunnel = buildTunnel(false);
     var stop = roomInterval();
     var stopFloat = buildFloat(false);
@@ -343,44 +309,6 @@
       if (i < n - 1) tl.fromTo(cp, { opacity: 1, y: 0 }, { opacity: 0, y: -20, duration: 0.4, ease: 'power1.in' }, T0 + i * STEP);
     });
     tl.to({}, { duration: 0.5 }, T0 + (n - 2) * STEP + 1);
-  }
-
-  /* ===== Fabric deck: a stack of swatch cards fans out into a 3D row ===== */
-  function buildDeck() {
-    var cards = $$('.swatch'), n = cards.length;
-    function spacing() {
-      var cw = cards[0].offsetWidth, W = window.innerWidth, gut = W < 861 ? 16 : 0.05 * W;
-      return Math.min(cw * 0.5, (W - 2 * gut - cw) / (n - 1));
-    }
-    var tilt = function (i) { return (i % 2 ? 1 : -1) * (2 + (i % 3)); };
-    gsap.from('.deck__head > *', { y: 30, opacity: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.deck', start: 'top 65%' } });
-    var tl = gsap.timeline({
-      scrollTrigger: { trigger: '.deck', start: 'top top', end: '+=260%', pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 }
-    });
-    var mobile = window.innerWidth < 861;
-    cards.forEach(function (c, i) {
-      var k = i - (n - 1) / 2;
-      if (mobile) {
-        // phones: fan the cards like a hand of cards around a pivot below the deck
-        gsap.set(c, { transformOrigin: '50% 190%' });
-        tl.fromTo(c, { rotationZ: tilt(i) * 0.6, y: -i * 2, scale: 0.15, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 0.6, ease: 'power2.out' }, (n - 1 - i) * 0.025)
-          .fromTo(c, { rotationZ: tilt(i) * 0.6, y: -i * 2 }, { rotationZ: k * 6.5, y: 0, duration: 1, ease: 'power3.inOut', immediateRender: false }, 0.85)
-          .fromTo(c, { rotationZ: k * 6.5 }, { rotationZ: k * 4.5, duration: 1.3, ease: 'sine.inOut', immediateRender: false }, 2)
-          .fromTo(c, { rotationZ: k * 4.5, y: 0 }, { rotationZ: tilt(i) * 0.6, y: -i * 2, duration: 0.9, ease: 'power3.inOut', immediateRender: false }, 3.45);
-        return;
-      }
-      tl.fromTo(c, { x: 0, y: -i * 2, z: -i * 3, rotationZ: tilt(i), rotationY: 0, scale: 0.15, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.6, ease: 'power2.out' }, (n - 1 - i) * 0.025)
-        .fromTo(c, { x: 0, y: -i * 2, z: -i * 3, rotationZ: tilt(i), rotationY: 0 },
-          { x: function () { return k * spacing(); }, y: 0, z: -Math.abs(k) * 40, rotationZ: 0, rotationY: -42, duration: 1, ease: 'power3.inOut', immediateRender: false }, 0.85)
-        .fromTo(c, { x: function () { return k * spacing(); }, rotationY: -42 },
-          { x: function () { return k * spacing() * 0.94; }, rotationY: 42, duration: 1.3, ease: 'sine.inOut', immediateRender: false }, 2)
-        .fromTo(c, { x: function () { return k * spacing() * 0.94; }, y: 0, z: -Math.abs(k) * 40, rotationY: 42, rotationZ: 0 },
-          { x: 0, y: -i * 2, z: -i * 3, rotationY: 0, rotationZ: tilt(i), duration: 0.9, ease: 'power3.inOut', immediateRender: false }, 3.45);
-    });
-    tl.fromTo('.deck__foot', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 1.2)
-      .to({}, { duration: 0.3 });
   }
 
   /* ===== Visit opener: furniture floats in front of and behind big type ===== */
@@ -513,25 +441,8 @@
   }
 
 
-  /* ===== Visit: eight days fill in, the day timeline draws, the invitation rises ===== */
+  /* ===== Visit: the invitation card rises in 3D ===== */
   function buildVisit(mobile) {
-    var days = $$('.day b');
-    gsap.to(days, {
-      backgroundSize: '100% 100%', stagger: 0.12, ease: 'none',
-      scrollTrigger: { trigger: '.days__row', start: 'top 85%', end: 'bottom 40%', scrub: 0.6 }
-    });
-    gsap.from('.day', { y: 40, opacity: 0, stagger: 0.05, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.days__row', start: 'top 90%' } });
-    var stops = $$('.dayline__stops li');
-    var line = gsap.timeline({ scrollTrigger: {
-      trigger: '.dayline', start: 'top 80%', end: mobile ? 'bottom 55%' : 'top 35%', scrub: 0.6,
-      onUpdate: function (self) {
-        stops.forEach(function (s, i) { s.classList.toggle('is-on', self.progress >= i / (stops.length - 1) - 0.02); });
-      }
-    } });
-    line.fromTo('.dayline__track i', mobile ? { scaleY: 0 } : { scaleX: 0 }, mobile ? { scaleY: 1, ease: 'none', duration: 1 } : { scaleX: 1, ease: 'none', duration: 1 }, 0);
-    stops.forEach(function (s, i) {
-      line.fromTo(s, { opacity: 0.25, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }, i / (stops.length - 1) * 0.85);
-    });
     gsap.fromTo('.invite', { rotationX: mobile ? 18 : 32, y: mobile ? 60 : 140, scale: 0.94, opacity: 0.4 },
       { rotationX: 0, y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.invite-wrap', start: 'top 98%', end: 'top 35%', scrub: 0.8 } });
     gsap.from('.share > *', { y: 20, opacity: 0, stagger: 0.05, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.share', start: 'top 92%' } });
