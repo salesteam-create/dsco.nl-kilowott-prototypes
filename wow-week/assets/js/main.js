@@ -25,7 +25,7 @@
     });
   })();
 
-  if (typeof gsap === 'undefined') { var l = $('.loader'); if (l) l.remove(); return; }
+  if (typeof gsap === 'undefined') { var l = $('.entry'); if (l) l.remove(); return; }
   gsap.registerPlugin(ScrollTrigger);
 
   /* ---------- Text splitting (keeps <em> etc.) ---------- */
@@ -65,7 +65,7 @@
   /* ---------- Reduced motion: show everything, no smooth scroll ---------- */
   if (reduce) {
     document.documentElement.classList.add('rm');
-    var ld = $('.loader'); if (ld) ld.remove();
+    var en0 = $('.entry'); if (en0) en0.remove();
     headerAndDock(null);
     roomInterval();
     return;
@@ -92,39 +92,53 @@
   $$('[data-split]').forEach(function (el) { splitWords(el, true); gsap.set($$('.word', el), { yPercent: 110 }); });
   var scrubSets = $$('[data-scrub-words]').map(function (el) { return { el: el, words: splitWords(el, false) }; });
 
-  /* ---------- Loader → hero intro ---------- */
-  var heroImg = $('.hero__media img');
+  /* ---------- Entry: through the letters of WOW into the furniture stage ---------- */
   gsap.set('[data-hero]', { y: 30, opacity: 0 });
+  gsap.set('.hero__fact', { y: 20, opacity: 0 });
   gsap.set('.hero__title .line-inner', { yPercent: 110 });
+  var heroWords = splitWords($('[data-hero-words]'), false);
+  var hfs = $$('.hf');
+  // visible but soft from the start, so colour shows through the letters of WOW
+  gsap.set(hfs, { opacity: 0.85, scale: 1.9, filter: 'blur(14px)' });
 
-  gsap.set('.loader__wow i', { yPercent: 105 });
-  var intro = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
-  intro
-    .to('.loader__wow i', { yPercent: 0, duration: 1.2, stagger: 0.1 }, 0.05)
-    .to('.loader__meta', { opacity: 1, duration: 0.8 }, 0.5)
-    .to('.loader__bar', { scaleX: 1, duration: 1.3, ease: 'power2.inOut' }, 0.2)
-    .to('.loader__wow i', { yPercent: -110, duration: 0.8, stagger: 0.06, ease: 'power3.in' }, 1.6)
-    .to('.loader__meta', { opacity: 0, duration: 0.4 }, 1.6)
-    .to('.loader', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, 2.05)
-    .fromTo(heroImg, { scale: 1.3 }, { scale: 1.06, duration: 2.4, ease: 'expo.out' }, 2.2)
-    .to('.hero__title .line-inner', { yPercent: 0, duration: 1.4, stagger: 0.12 }, 2.45)
-    .to('[data-hero]', { y: 0, opacity: 1, duration: 1.2, stagger: 0.09 }, 2.7)
-    .add(function () {
-      var l = $('.loader'); if (l) l.remove();
-      lenis.start();
-      ScrollTrigger.refresh();
-    }, 3.2);
+  function layoutEntry() {
+    var W = window.innerWidth, H = window.innerHeight;
+    var letters = $$('#entryWord text'), fs = Math.min(W * 0.3, H * 0.52);
+    letters.forEach(function (t) { t.setAttribute('font-size', fs); t.setAttribute('x', 0); t.setAttribute('y', H / 2); });
+    var widths = letters.map(function (t) { return t.getComputedTextLength(); });
+    var gap = fs * 0.02, total = widths.reduce(function (a, b) { return a + b; }, 0) + gap * 2, x = W / 2 - total / 2;
+    letters.forEach(function (t, i) { t.setAttribute('x', x + widths[i] / 2); x += widths[i] + gap; });
+    var o = letters[1];
+    return { x: +o.getAttribute('x'), y: H / 2 };
+  }
 
-  var started = false;
-  function go() { if (started) return; started = true; intro.play(); }
-  if (heroImg.complete) setTimeout(go, 150);
-  else { heroImg.addEventListener('load', go); heroImg.addEventListener('error', go); }
-  setTimeout(go, 2500);
-
-  /* ---------- Hero scroll-out ---------- */
-  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
-    .to('.hero__media', { yPercent: 18, ease: 'none' }, 0)
-    .to('.hero__content', { yPercent: -12, opacity: 0, ease: 'none' }, 0);
+  function playEntry() {
+    var o = layoutEntry();
+    var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    tl.to('#entryWord text', { attr: { 'fill-opacity': 1 }, duration: 1, stagger: 0.14, ease: 'power2.out' }, 0.1)
+      .to('.entry__meta', { opacity: 1, duration: 0.8 }, 0.4)
+      .to('.entry__meta', { opacity: 0, duration: 0.35 }, 1.45)
+      // fly through the O
+      .to('#entryWord', { scale: 16, svgOrigin: o.x + ' ' + o.y, duration: 1.45, ease: 'expo.in' }, 1.45)
+      .to('.entry__veil', { attr: { 'fill-opacity': 0 }, duration: 0.6, ease: 'power2.in' }, 2.3)
+      // the furniture lands into place, the headline rises
+      .to(hfs, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.7, stagger: { each: 0.07, from: 'random' } }, 2.25)
+      .to('.hero__title .line-inner', { yPercent: 0, duration: 1.3, stagger: 0.12 }, 2.5)
+      .to('[data-hero]', { y: 0, opacity: 1, duration: 1.1, stagger: 0.08 }, 2.7)
+      .to('.hero__fact', { y: 0, opacity: 1, duration: 1, stagger: 0.08 }, 2.9)
+      .add(function () {
+        var en = $('.entry'); if (en) en.remove();
+        gsap.set(hfs, { clearProps: 'filter' }); // hand back to the CSS depth-of-field
+        lenis.start();
+        ScrollTrigger.refresh();
+      }, 3.6);
+  }
+  var entryStarted = false;
+  function goEntry() { if (entryStarted) return; entryStarted = true; playEntry(); }
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('400 100px "Google Sans Flex"').then(goEntry, goEntry);
+  } else { goEntry(); }
+  setTimeout(goEntry, 1800);
 
   /* ---------- Generic reveals ---------- */
   $$('[data-reveal]').forEach(function (el) {
@@ -145,7 +159,6 @@
     gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   $$('[data-speed]').forEach(function (el) {
-    if (window.innerWidth < 861 && el.classList.contains('manifesto__swatch')) return;
     var s = parseFloat(el.getAttribute('data-speed')) || 0;
     gsap.fromTo(el, { y: function () { return s * window.innerHeight * 0.5; } }, {
       y: function () { return -s * window.innerHeight * 0.5; }, ease: 'none',
@@ -169,6 +182,9 @@
 
   /* ---------- Responsive, pinned chapters ---------- */
   var mm = gsap.matchMedia();
+
+  mm.add('(min-width: 861px)', function () { return buildHero(false); });
+  mm.add('(max-width: 860px)', function () { return buildHero(true); });
 
   // the pinned image sequence needs room: wide and tall enough, otherwise the stacked layout
   mm.add('(min-width: 1200px) and (min-height: 700px)', function () { buildMoments(); });
@@ -281,6 +297,39 @@
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 
+
+
+  /* ===== Hero: the headline gives way to the theme while the furniture frames both ===== */
+  function buildHero(mobile) {
+    var H = function () { return window.innerHeight; };
+    var tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: mobile ? '+=110%' : '+=150%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true }
+    });
+    hfs.forEach(function (el, i) {
+      var d = parseFloat(el.getAttribute('data-depth')) || 1, s = el.classList.contains('hf--r') ? 1 : -1;
+      tl.fromTo(el, { y: 0, x: 0, rotation: 0 },
+        { y: function () { return -d * H() * (mobile ? 0.04 : 0.14); }, x: function () { return mobile ? 0 : s * d * window.innerWidth * 0.022; },
+          rotation: s * d * 4, duration: 1, immediateRender: false }, 0);
+      gsap.to(el, { yPercent: (i % 2 ? 1 : -1) * (mobile ? 2 : 4), duration: 2.8 + i * 0.3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    });
+    tl.fromTo('.hero__content', { y: 0, opacity: 1 }, { y: -50, opacity: 0, duration: 0.36, immediateRender: false }, 0.02)
+      .fromTo('.hero__facts', { y: 0, opacity: 1 }, { y: 20, opacity: 0, duration: 0.28, immediateRender: false }, 0.02)
+      .fromTo('.hero__theme', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.24, immediateRender: false }, 0.42)
+      .fromTo(heroWords, { opacity: 0.12 }, { opacity: 1, stagger: 0.05, duration: 0.2, immediateRender: false }, 0.5)
+      .to({}, { duration: 0.12 });
+    if (mobile) return function () {};
+    var movers = hfs.map(function (el) {
+      return { d: parseFloat(el.getAttribute('data-depth')) || 1, q: gsap.quickTo(el, 'xPercent', { duration: 1.2, ease: 'power3.out' }) };
+    });
+    function onMove(e) {
+      if (window.scrollY > window.innerHeight * 2) return;
+      var mx = e.clientX / window.innerWidth - 0.5;
+      movers.forEach(function (m) { m.q(mx * m.d * -9); });
+    }
+    window.addEventListener('mousemove', onMove);
+    return function () { window.removeEventListener('mousemove', onMove); };
+  }
 
   /* ===== Moments: editorial image sequence (desktop) =====
      The active image sits large in the centre; the previous one shrinks to a
