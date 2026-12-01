@@ -991,3 +991,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero__content, .hero__theme { padding-top: calc(8vh + min(20vw, 9vh) + 28px); padding-bottom: 130px; }
   .hero__title { font-size: 12vw; }
 }
+
+/* ---------- Language switch (NL primary, EN) ---------- */
+.lang { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.lang span { opacity: .35; }
+.lang a { opacity: .5; padding: 4px 2px; transition: opacity .3s; }
+.lang a:hover { opacity: .85; }
+.lang a.is-on { opacity: 1; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }

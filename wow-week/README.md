@@ -20,6 +20,12 @@ Font: Google Sans Flex (Google Fonts, variable: weight, width, optical size and 
 11. Footer: a trail of DSCO fabrics, paintings and furniture follows the pointer (plays by itself on phones), the theme line, a giant WOW sign-off rising from the bottom, Plan your visit and back to top
 Sticky "Plan your visit" in the header (desktop) and a bottom dock (mobile). Reduced-motion and no-JS visitors get static layouts of every chapter.
 
+## Languages (NL primary, EN)
+- Dutch is written directly in `index.html`, so it is what search engines and no-JS visitors get.
+- English lives in `assets/js/i18n-en.js` (keys match the `data-i18n` and `data-i18n-attr` attributes) and is applied by `assets/js/i18n.js` before the animations start.
+- Switch with NL / EN in the header, or link straight to English with `?lang=en`; the choice is remembered. `hreflang` links point search engines to both versions.
+- The Dutch copy is a translation of the client's English brief and should be checked by Dutch Seating Company before launch.
+
 ## Image sources
 - dsco.nl: all furniture, fabric, rug, showroom, owner and workshop imagery, the swatch cards and the furniture cutouts (backgrounds removed for the Visit opener)
 - Yura Harutyunyan's own site: the six paintings (titles and years as listed there)

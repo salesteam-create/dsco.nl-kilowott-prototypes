@@ -10,7 +10,8 @@
   /* ---------- Share links (works without motion) ---------- */
   (function shareLinks() {
     var url = encodeURIComponent(location.href.split('#')[0]);
-    var text = encodeURIComponent('The WOW Week in Alkmaar · Dutch Seating Company · 27 December – 3 January');
+    var S = window.WOW_STR || { copied: 'Link copied', copy: 'Copy link', share: 'The WOW Week in Alkmaar · Dutch Seating Company' };
+    var text = encodeURIComponent(S.share);
     var map = {
       facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + url,
       whatsapp: 'https://wa.me/?text=' + text + '%20' + url,
@@ -20,7 +21,7 @@
     $$('[data-share]').forEach(function (a) { a.href = map[a.getAttribute('data-share')]; });
     var copy = $('[data-copy]');
     if (copy) copy.addEventListener('click', function () {
-      var done = function () { copy.textContent = 'Link copied'; setTimeout(function () { copy.textContent = 'Copy link'; }, 2200); };
+      var done = function () { copy.textContent = S.copied; setTimeout(function () { copy.textContent = S.copy; }, 2200); };
       if (navigator.clipboard) navigator.clipboard.writeText(location.href.split('#')[0]).then(done, done); else done();
     });
   })();
@@ -115,6 +116,10 @@
   function playEntry() {
     var o = layoutEntry();
     var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    // after a language switch, play the entrance quickly instead of in full
+    var quick = false;
+    try { quick = window.sessionStorage.getItem('wow-skip-entry') === '1'; window.sessionStorage.removeItem('wow-skip-entry'); } catch (e) {}
+    if (quick) tl.timeScale(3.2);
     tl.to('#entryWord text', { attr: { 'fill-opacity': 1 }, duration: 1, stagger: 0.14, ease: 'power2.out' }, 0.1)
       .to('.entry__meta', { opacity: 1, duration: 0.8 }, 0.4)
       .to('.entry__meta', { opacity: 0, duration: 0.35 }, 1.45)
@@ -493,42 +498,59 @@
     var spec = layers.map(function (el, i) {
       if (i === 0) return { el: el, z: 0, x: 0, y: 0, ry: 0 };
       var last = i === n, side = i % 2 ? -1 : 1;
-      return { el: el, z: -i * GAP, x: last ? 0 : side, y: (i % 3 - 1) * 0.03, ry: last ? 0 : -side * 14 };
+      return { el: el, z: -i * GAP, x: last ? 0 : side, y: (i % 3 - 1) * 0.02, ry: last ? 0 : -side * 12 };
     });
     var END = n * GAP + 1050;           // walk into the final painting: it fills the screen, then fades to dark before release
     var state = { cam: 0 }, active = -1, tiltX = 0, tiltY = 0;
 
-    function render() {
+    // Camera easing: between two paintings the camera glides, and it slows right down as each
+    // one reaches the focus plane, so every work gets a calm moment (monotonic, so scrubbing stays exact).
+    function easeCam(raw) {
+      if (raw <= 0 || raw >= n * GAP) return raw;
+      var k = Math.floor(raw / GAP), f = raw / GAP - k;
+      return (k + f - 0.68 * Math.sin(2 * Math.PI * f) / (2 * Math.PI)) * GAP;
+    }
+    // Size each painting by its own proportions so the one in focus is as large as the screen allows
+    function sizePaintings() {
       var W = window.innerWidth, H = window.innerHeight;
-      var spread = desktop ? W * 0.21 : W * 0.13;
+      paintings.forEach(function (el) {
+        var im = el.querySelector('img'), ar = (+im.getAttribute('width') || 4) / (+im.getAttribute('height') || 3);
+        var w = desktop ? Math.min(W * 0.5, H * 0.56 * ar) : Math.min(W * 0.82, H * 0.42 * ar);
+        el.style.width = Math.round(w) + 'px';
+      });
+    }
+    function smooth(t) { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }
+    function render() {
+      var W = window.innerWidth, H = window.innerHeight, C = easeCam(state.cam);
+      var spread = desktop ? W * 0.17 : W * 0.1;
       spec.forEach(function (s, i) {
-        var d = s.z + state.cam;                                // depth relative to the camera (0 = focus plane)
-        var far = Math.min(1, Math.max(0, (d + GAP * 3.4) / GAP)); // fade in from the dark
+        var d = s.z + C;                                // depth relative to the camera (0 = focus plane)
+        var far = smooth((d + GAP * 3.4) / (GAP * 1.4)); // fade in from the dark
         var passLimit = i === n ? 950 : (i === 0 ? 420 : 320);
-        var near = 1 - Math.min(1, Math.max(0, (d - passLimit * 0.35) / (passLimit * 0.65))); // fade as it passes
+        var near = 1 - smooth((d - passLimit * 0.3) / (passLimit * 0.7)); // fade as it passes
         // paintings stay dim behind the title until the walk begins
-        var intro = i === 0 ? 1 : Math.min(1, Math.max(0, (state.cam - 400) / (GAP * 0.4)));
+        var intro = i === 0 ? 1 : smooth((C - 400) / (GAP * 0.5));
         // never let a painting reach the caption bar: fade by its projected bottom edge on screen
         var guard = 1;
         if (i > 0 && i < n && d > -GAP) {
           var persp = desktop ? 900 : 700, sc = persp / Math.max(60, persp - d), oy = H * 0.46;
-          var cy = H * 0.5 + s.y * H, bottom = oy + (cy + s.el.offsetHeight / 2 - oy) * sc;
+          var cy = H * 0.47 + s.y * H, bottom = oy + (cy + s.el.offsetHeight / 2 - oy) * sc;
           var top = oy + (cy - s.el.offsetHeight / 2 - oy) * sc;
           var hudTop = hud.getBoundingClientRect().top - pin.getBoundingClientRect().top - 12;
-          guard = Math.min(1, Math.max(0, (hudTop - bottom) / 50)) * Math.min(1, Math.max(0, (top - 70) / 50));
+          guard = smooth((hudTop - bottom) / 70) * smooth((top - 70) / 70);
         }
         var o = far * near * intro * guard;
         s.el.style.zIndex = String(Math.round(5000 + d));
         s.el.style.opacity = o.toFixed(3);
         s.el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
         s.el.style.transform = 'translate(-50%, -50%) translate3d(' + (s.x * spread) + 'px,' +
-          (s.y * H) + 'px,' + d + 'px) rotateY(' + s.ry + 'deg)';
+          (s.y * H - H * 0.03) + 'px,' + d + 'px) rotateY(' + s.ry + 'deg)';
       });
       pin.style.perspectiveOrigin = (50 + tiltX) + '% ' + (46 + tiltY) + '%';
       // which painting is the visitor looking at?
       var best = -1, bestD = -Infinity;
       for (var k = 1; k <= n; k++) {
-        var dk = spec[k].z + state.cam;
+        var dk = spec[k].z + C;
         if (dk < 350 && dk > -GAP * 0.75 && dk > bestD) { bestD = dk; best = k; }
       }
       if (best !== active) {
@@ -541,22 +563,23 @@
           gsap.fromTo([tEl, mEl], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: 'power2.out', overwrite: true });
         }
       }
-      var lastD = spec[n].z + state.cam;
-      var hudOn = state.cam > GAP * 0.55 && lastD < 60;
-      hint.style.opacity = Math.max(0, 1 - state.cam / 220).toFixed(2);
+      var lastD = spec[n].z + C;
+      var hudOn = C > GAP * 0.55 && lastD < 60;
+      hint.style.opacity = Math.max(0, 1 - C / 220).toFixed(2);
       hud.style.opacity = hudOn ? 1 : 0;
       hud.style.transition = 'opacity .5s ease';
-      gsap.set(bar, { scaleX: Math.max(0, Math.min(1, state.cam / (n * GAP))) });
+      gsap.set(bar, { scaleX: Math.max(0, Math.min(1, C / (n * GAP))) });
     }
 
     var tween = gsap.to(state, {
       cam: END, ease: 'none',
       scrollTrigger: {
         trigger: '.tunnel', start: 'top top', end: function () { return '+=' + window.innerHeight * (n + 1.6); },
-        pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true
+        pin: true, scrub: 1.6, anticipatePin: 1, invalidateOnRefresh: true, onRefresh: function () { sizePaintings(); render(); }
       },
       onUpdate: render
     });
+    sizePaintings();
     render();
 
     if (!desktop) return function () {};
