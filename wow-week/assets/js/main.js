@@ -192,8 +192,8 @@
   mm.add('(max-width: 860px)', function () { return buildHero(true); });
 
   // the pinned image sequence needs room: wide and tall enough, otherwise the stacked layout
-  mm.add('(min-width: 1200px) and (min-height: 700px)', function () { buildMoments(); });
-  mm.add('(max-width: 1199px), (max-height: 699px)', function () {
+  mm.add('(min-width: 1200px) and (min-height: 540px)', function () { buildMoments(); });
+  mm.add('(max-width: 1199px), (max-height: 539px)', function () {
     $$('.moment').forEach(function (m) {
       gsap.fromTo($('.moment__img', m), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: m, start: 'top 88%' } });
       gsap.from($('.moment__cap', m), { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 75%' } });
@@ -354,13 +354,27 @@
   function buildMoments() {
     var imgs = $$('.moment__img'), caps = $$('.moment__cap'), n = imgs.length;
     var numEl = $('[data-moment-num]'), bar = $('.moments__count b');
+    // Caption and the waiting "next" image share the right-hand column. On shorter laptop
+    // screens the caption moves up and the next image shrinks so the two never touch.
+    var capH = 0;
+    function measureCaps() {
+      capH = 0;
+      caps.forEach(function (c) { capH = Math.max(capH, c.offsetHeight); });
+    }
+    function capTop() {
+      var H = window.innerHeight, nx = G().next;
+      return Math.max(0.15 * H, Math.min(0.38 * H, nx.top - capH - 0.05 * H));
+    }
     function G() {
       var W = window.innerWidth, H = window.innerHeight;
       var main = { left: 0.38 * W, top: 0.15 * H, width: 0.29 * W, height: 0.75 * H };
+      var bottom = main.top + main.height;
+      // room left under the caption (caption starts no higher than the main image)
+      var nh = Math.max(0.07 * W, Math.min(0.125 * W, bottom - (main.top + capH + 0.05 * H)));
       return {
         main: main,
         thumb: { left: main.left - 0.088 * W, top: main.top, width: 0.068 * W, height: 0.085 * W },
-        next: { left: main.left + main.width + 0.035 * W, top: main.top + main.height - 0.125 * W, width: 0.1 * W, height: 0.125 * W },
+        next: { left: main.left + main.width + 0.035 * W, top: bottom - nh, width: nh * 0.8, height: nh },
         enter: { left: main.left + main.width / 2 - 0.08 * W, top: H - 0.07 * W, width: 0.16 * W, height: 0.2 * W }
       };
     }
@@ -372,6 +386,9 @@
       for (var p in extra) o[p] = extra[p];
       return o;
     }
+    function placeCaps() { measureCaps(); gsap.set(caps, { top: capTop() }); }
+    placeCaps();
+    ScrollTrigger.addEventListener('refreshInit', placeCaps);
     var T0 = 1.3, STEP = 1.2;
     var tl = gsap.timeline({
       defaults: { ease: 'power2.inOut', duration: 1, immediateRender: false },
@@ -602,12 +619,12 @@
     var days = $$('.day b');
     gsap.to(days, {
       backgroundSize: '100% 100%', stagger: 0.12, ease: 'none',
-      scrollTrigger: { trigger: '.days__row', start: 'top 85%', end: 'bottom 40%', scrub: 0.6 }
+      scrollTrigger: { trigger: '.days__row', start: 'top 92%', end: 'bottom 62%', scrub: 0.6 }
     });
     gsap.from('.day', { y: 40, opacity: 0, stagger: 0.05, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.days__row', start: 'top 90%' } });
     var stops = $$('.dayline__stops li');
     var line = gsap.timeline({ scrollTrigger: {
-      trigger: '.dayline', start: 'top 80%', end: mobile ? 'bottom 55%' : 'top 35%', scrub: 0.6,
+      trigger: '.dayline', start: 'top 90%', end: mobile ? 'bottom 62%' : 'top 52%', scrub: 0.6,
       onUpdate: function (self) {
         stops.forEach(function (s, i) { s.classList.toggle('is-on', self.progress >= i / (stops.length - 1) - 0.02); });
       }
@@ -617,7 +634,7 @@
       line.fromTo(s, { opacity: 0.25, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }, i / (stops.length - 1) * 0.85);
     });
     gsap.fromTo('.invite', { rotationX: mobile ? 18 : 32, y: mobile ? 60 : 140, scale: 0.94, opacity: 0.4 },
-      { rotationX: 0, y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.invite-wrap', start: 'top 98%', end: 'top 35%', scrub: 0.8 } });
+      { rotationX: 0, y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.invite-wrap', start: 'top 98%', end: 'top 45%', scrub: 0.8 } });
     gsap.from('.share > *', { y: 20, opacity: 0, stagger: 0.05, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.share', start: 'top 92%' } });
   }
 
