@@ -156,8 +156,8 @@ window.WOW_EN = {
  "t154": "Dutch Seating Company, Alkmaar<small>Luttik Oudorp 90, 1811 MZ Alkmaar</small>",
  "t155": "Hosts",
  "t156": "Chris Kulhan &amp; Walter Wuis",
- "t157": "Plan your visit",
- "t158": "Showroom information",
+ "t157": "Get directions",
+ "t158": "Add to calendar",
  "t159": "<b>Placeholder</b>Booking / RSVP for the moodboard workshops: link or form to be confirmed by Dutch Seating Company.",
  "t160": "Luttik Oudorp 90, Alkmaar",
  "t161": "Share the WOW Week",
@@ -250,5 +250,6 @@ window.WOW_EN = {
  "f8": "Choose a day",
  "f9": "Number of people",
  "f10": "I would like to join a moodboard workshop",
- "f11": "Sign up"
+ "f11": "Sign up",
+ "f41": "assets/wow-week-en.ics"
 };

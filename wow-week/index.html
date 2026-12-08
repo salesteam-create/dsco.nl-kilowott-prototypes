@@ -54,7 +54,7 @@
 </nav>
 <div class="header__right"><div aria-label="Taal / Language" class="lang" role="group"><a data-lang="nl" href="./" lang="nl">NL</a><span aria-hidden="true">/</span><a data-lang="en" href="./?lang=en" lang="en">EN</a></div>
 <span class="header__date" data-i18n="t7">27 dec – 3 jan</span>
-<a class="btn" data-i18n="t8" data-scroll="" href="#visit">Plan je bezoek</a>
+<a class="btn" data-i18n="t8" data-scroll="" href="#aanmelden">Plan je bezoek</a>
 </div>
 </header>
 <main id="main">
@@ -78,7 +78,7 @@
 <p class="hero__sub" data-hero="" data-i18n="t12">In het echt is alles mooier</p>
 <p class="hero__copy" data-hero="" data-i18n="t13">Van vrijdag 27 december tot en met zondag 3 januari nodigt Dutch Seating Company je uit om meubels, stoffen, kunst en inspiratie in het echt te beleven.</p>
 <div class="hero__ctas" data-hero="">
-<a class="btn" data-scroll="" href="#visit">
+<a class="btn" data-scroll="" href="#aanmelden">
               <span data-i18n="t14">Plan je bezoek</span>
               <svg aria-hidden="true" class="arrow" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
 </a>
@@ -370,10 +370,10 @@
 </dl>
 <div class="visit__ctas">
 <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Luttik+Oudorp+90,+1811+MZ+Alkmaar" rel="noopener" target="_blank">
-                <span data-i18n="t157">Plan je bezoek</span>
+                <span data-i18n="t157">Routebeschrijving</span>
                 <svg aria-hidden="true" class="arrow" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
 </a>
-<a class="btn btn--ghost" data-i18n="t158" href="https://dsco.nl/contact/locatie-alkmaar/" rel="noopener" target="_blank">Informatie showroom</a>
+<a class="btn btn--ghost" data-i18n-attr="href:f41" download="wow-week.ics" href="assets/wow-week-nl.ics"><svg aria-hidden="true" class="arrow" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span data-i18n="t158">Zet in je agenda</span></a>
 </div>
 <ul class="contact-list">
 <li><a href="tel:+31725315383">072 – 53 15 383</a></li>
@@ -385,7 +385,7 @@
 <iframe data-i18n-attr="title:t226" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Luttik+Oudorp+90,+1811+MZ+Alkmaar&amp;z=16&amp;output=embed" title="Kaart van Dutch Seating Company, Luttik Oudorp 90, Alkmaar"></iframe>
 <span class="visit__map-label" data-i18n="t160">Luttik Oudorp 90, Alkmaar</span>
 </div>
-<form class="invite__form" data-form novalidate>
+<form class="invite__form" data-form id="aanmelden" novalidate>
 <div class="invite__form-head">
 <span class="eyebrow" data-i18n="f1">Aanmelden</span>
 <h3 data-i18n="f2">Laat ons weten dat je komt</h3>
@@ -395,7 +395,7 @@
 <label class="field"><span data-i18n="f4">Naam</span><input autocomplete="name" name="name" required type="text"/></label>
 <label class="field"><span data-i18n="f5">E-mail</span><input autocomplete="email" name="email" required type="email"/></label>
 <label class="field"><span data-i18n="f6">Telefoon (optioneel)</span><input autocomplete="tel" name="phone" type="tel"/></label>
-<label class="field"><span data-i18n="f7">Voorkeursdag</span><select name="day" required><option value="" data-i18n="f8">Kies een dag</option><option value="2025-12-27" data-i18n="f20">27 december</option><option value="2025-12-28" data-i18n="f21">28 december</option><option value="2025-12-29" data-i18n="f22">29 december</option><option value="2025-12-30" data-i18n="f23">30 december</option><option value="2025-12-31" data-i18n="f24">31 december</option><option value="2026-01-01" data-i18n="f25">1 januari</option><option value="2026-01-02" data-i18n="f26">2 januari</option><option value="2026-01-03" data-i18n="f27">3 januari</option></select></label>
+<label class="field"><span data-i18n="f7">Voorkeursdag</span><select name="day" required><option value="" data-i18n="f8">Kies een dag</option><option value="2026-12-27" data-i18n="f20">27 december</option><option value="2026-12-28" data-i18n="f21">28 december</option><option value="2026-12-29" data-i18n="f22">29 december</option><option value="2026-12-30" data-i18n="f23">30 december</option><option value="2026-12-31" data-i18n="f24">31 december</option><option value="2027-01-01" data-i18n="f25">1 januari</option><option value="2027-01-02" data-i18n="f26">2 januari</option><option value="2027-01-03" data-i18n="f27">3 januari</option></select></label>
 <label class="field"><span data-i18n="f9">Aantal personen</span><select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option value="5+">5+</option></select></label>
 <label class="check"><input name="workshop" type="checkbox"/><span data-i18n="f10">Ik wil graag meedoen aan een moodboardworkshop</span></label>
 <div class="invite__submit">
@@ -420,7 +420,7 @@
 <div class="footer__inner">
 <div class="footer__top">
 <span data-i18n="t163">De WOW Week · 27 december – 3 januari · Alkmaar</span>
-<a class="btn btn--light" data-scroll="" href="#visit">
+<a class="btn btn--light" data-scroll="" href="#aanmelden">
               <span data-i18n="t164">Plan je bezoek</span>
               <svg aria-hidden="true" class="arrow" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
 </a>
@@ -445,7 +445,7 @@
 <!-- Mobile sticky CTA -->
 <div aria-hidden="true" class="dock">
 <span data-i18n="t168"><b>De WOW Week</b>27 dec – 3 jan · 10.00–17.00</span>
-<a class="btn" data-i18n="t169" data-scroll="" href="#visit" tabindex="-1">Plan je bezoek</a>
+<a class="btn" data-i18n="t169" data-scroll="" href="#aanmelden" tabindex="-1">Plan je bezoek</a>
 </div>
 <script src="assets/js/gsap.min.js"></script>
 <script src="assets/js/ScrollTrigger.min.js"></script>

@@ -104,6 +104,12 @@
       var t = id && id.length > 1 ? $(id) : null;
       if (!t) return;
       e.preventDefault();
+      if (id === '#aanmelden') {
+        // measure the layout position (ignores the card's scroll animation transforms)
+        var y = 0; for (var el = t; el; el = el.offsetParent) y += el.offsetTop;
+        lenis.scrollTo(y - Math.max(96, window.innerHeight * 0.14), { duration: 1.8 });
+        return;
+      }
       lenis.scrollTo(t, { offset: id === '#visit' ? -40 : 0, duration: 1.8 });
     });
   });
