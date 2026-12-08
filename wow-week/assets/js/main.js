@@ -19,6 +19,25 @@
       linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + url
     };
     $$('[data-share]').forEach(function (a) { a.href = map[a.getAttribute('data-share')]; });
+    // Sign-up form in the invitation card (prototype: validates and confirms on the page;
+    // connect it to the client's form handler or CRM before launch)
+    var form = $('[data-form]');
+    if (form) {
+      var msg = $('.invite__msg', form);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var bad = $$('[required]', form).filter(function (f) { return !f.checkValidity(); });
+        $$('.field', form).forEach(function (l) { l.classList.toggle('is-bad', bad.indexOf($('input, select', l)) > -1); });
+        if (bad.length) { msg.textContent = S.formErr || ''; msg.className = 'invite__msg is-err'; bad[0].focus(); return; }
+        msg.textContent = S.formOk || ''; msg.className = 'invite__msg is-ok';
+        form.classList.add('is-sent');
+        $$('input, select, button', form).forEach(function (f) { f.disabled = true; });
+      });
+      form.addEventListener('input', function (e) {
+        var l = e.target.closest('.field');
+        if (l && e.target.checkValidity()) l.classList.toggle('is-bad', false);
+      });
+    }
     var copy = $('[data-copy]');
     if (copy) copy.addEventListener('click', function () {
       var done = function () { copy.textContent = S.copied; setTimeout(function () { copy.textContent = S.copy; }, 2200); };
@@ -643,39 +662,61 @@
     var footer = $('.footer'), trail = $('.footer__trail');
     var srcs = ['sw-cycas', 'art-garden', 'cut-rooker', 'sw-orient', 'kelim-texture', 'art-feeling', 'cut-dyker-chair', 'sw-raku',
       'curtain-cycas', 'art-composition-red', 'cut-pouf', 'sw-mira', 'rug-detail', 'art-testimony', 'cut-hiphop', 'sw-spice'];
+    // One ready-made <img> per picture (small pre-sized copies, shadows baked in), decoded
+    // ahead of time and reused, so nothing is loaded, decoded or laid out while the pointer moves.
     var pool = srcs.map(function (s) {
-      var im = new Image(); im.src = 'assets/img/' + s + '.webp'; im.alt = '';
+      var im = new Image(); im.alt = ''; im.decoding = 'async';
+      im.src = (window.WOW_IMG && window.WOW_IMG[s]) || ('assets/img/trail/' + s + '.webp');
       if (s.indexOf('cut-') === 0) im.className = 'is-cut';
-      return im;
+      im.setAttribute('aria-hidden', 'true');
+      gsap.set(im, { autoAlpha: 0, x: -9999, y: 0, force3D: true });
+      trail.appendChild(im);
+      if (im.decode) im.decode().catch(function () {});
+      return { el: im, busy: false, ready: false };
+    });
+    pool.forEach(function (o) {
+      if (o.el.complete && o.el.naturalWidth) o.ready = true;
+      else o.el.addEventListener('load', function () { o.ready = true; }, { once: true });
     });
     var idx = 0, last = { x: -999, y: -999 }, live = 0;
     var keepOut = $$('.footer__top, .footer__line, .footer__hint, .footer__bottom');
-    function clashes(x, y, w, h) {
+    // Keep-out zones are measured relative to the footer, so they only change on resize.
+    var zones = [];
+    function measure() {
       var f = footer.getBoundingClientRect(), pad = 16;
-      return keepOut.some(function (el) {
+      zones = keepOut.map(function (el) {
         var r = el.getBoundingClientRect();
         if (el.classList.contains('footer__line')) { var rr = document.createRange(); rr.selectNodeContents(el); r = rr.getBoundingClientRect(); }
-        var L = r.left - f.left - pad, T = r.top - f.top - pad, R = r.right - f.left + pad, B = r.bottom - f.top + pad;
-        return x - w / 2 < R && x + w / 2 > L && y - h / 2 < B && y + h / 2 > T;
+        return { L: r.left - f.left - pad, T: r.top - f.top - pad, R: r.right - f.left + pad, B: r.bottom - f.top + pad };
       });
+      pool.forEach(function (o) { o.w = o.el.offsetWidth || 160; o.h = (o.el.naturalHeight / o.el.naturalWidth || 1) * o.w; });
+    }
+    function clashes(x, y, w, h) {
+      return zones.some(function (z) { return x - w / 2 < z.R && x + w / 2 > z.L && y - h / 2 < z.B && y + h / 2 > z.T; });
     }
     function spawn(x, y) {
-      if (live > 14) return false;
-      var next = pool[idx % pool.length];
-      var probeW = Math.min(200, Math.max(110, window.innerWidth * 0.12)), probeH = (next.naturalHeight / next.naturalWidth || 1.2) * probeW;
-      if (clashes(x, y, probeW, probeH)) return false;
-      var im = pool[idx++ % pool.length].cloneNode();
-      trail.appendChild(im); live++;
-      var w = im.offsetWidth || 160, h = (im.naturalHeight / im.naturalWidth || 1) * w;
-      gsap.set(im, { x: x - w / 2, y: y - h / 2, rotation: gsap.utils.random(-10, 10), scale: 0.4, opacity: 0 });
-      gsap.timeline({ onComplete: function () { im.remove(); live--; } })
-        .to(im, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.6)' })
-        .to(im, { y: '+=24', scale: 0.85, opacity: 0, rotation: '+=' + gsap.utils.random(-8, 8), duration: 0.9, ease: 'power2.in' }, 0.75);
+      if (live > 12) return false;
+      var o = null;
+      for (var k = 0; k < pool.length && !o; k++) { var c = pool[idx++ % pool.length]; if (!c.busy && c.ready) o = c; }
+      if (!o) return false;
+      if (!o.w) measure();
+      if (clashes(x, y, o.w * 0.8, o.h * 0.8)) { idx--; return false; }
+      o.busy = true; live++;
+      var im = o.el;
+      gsap.killTweensOf(im);
+      gsap.set(im, { x: x - o.w / 2, y: y - o.h / 2, rotation: gsap.utils.random(-9, 9), scale: 0.55, autoAlpha: 0, zIndex: ++zTop });
+      gsap.timeline({ onComplete: function () { o.busy = false; live--; gsap.set(im, { autoAlpha: 0, x: -9999 }); } })
+        .to(im, { scale: 1, autoAlpha: 1, duration: 0.5, ease: 'expo.out' })
+        .to(im, { y: '+=26', scale: 0.88, autoAlpha: 0, rotation: '+=' + gsap.utils.random(-6, 6), duration: 0.85, ease: 'power2.in' }, 0.7);
       return true;
     }
+    var zTop = 1;
+    measure();
+    window.addEventListener('resize', function () { measure(); });
+    footer.addEventListener('mouseenter', measure);
     function onMove(e) {
       var r = footer.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      if (Math.hypot(x - last.x, y - last.y) < 95) return;
+      if (Math.hypot(x - last.x, y - last.y) < 80) return;
       last = { x: x, y: y }; spawn(x, y);
     }
     var autoId = null, t = 0;

@@ -1011,3 +1011,63 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Laptop to desktop: keep the 1920px proportions (content column scales with the screen) */
 @media (min-width: 1200px) { :root { --max: min(1440px, 82vw); } }
+
+/* ---------- Visit opener: type sized by height as well as width, so short laptop screens keep air around it ---------- */
+@media (min-width: 861px) {
+  .float__type { font-size: clamp(64px, min(10.94vw, 18.5vh), 210px); line-height: .9; }
+  .float__label { top: max(12vh, 84px); }
+  .float__tag { bottom: 7vh; font-size: clamp(18px, min(1.458vw, 2.9vh), 28px); line-height: 1.45; max-width: min(40vw, 640px); }
+}
+
+/* ---------- Date numerals: sized to their own column, so they never touch or get cut ---------- */
+.day { container-type: inline-size; }
+.day b { display: inline-block; font-size: clamp(36px, 86cqi, 168px); letter-spacing: -0.04em; padding-right: .04em; }
+@media (max-width: 860px) { .day b { font-size: clamp(36px, 80cqi, 120px); } }
+
+/* ---------- Sign-up form in the invitation card ---------- */
+.invite__form {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.6fr); gap: 3vw;
+  margin: 0 14px 14px 32px; padding: clamp(26px, 2.5vw, 48px) clamp(22px, 2.2vw, 42px);
+  background: var(--paper); border-radius: 8px;
+}
+.invite__form-head .eyebrow { color: var(--muted); }
+.invite__form-head h3 { margin: 12px 0 10px; font-family: var(--serif); font-size: clamp(24px, 1.667vw, 32px); line-height: 1.1; letter-spacing: -0.01em; }
+.invite__form-head p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft); max-width: 30em; }
+.invite__fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px; align-content: start; }
+.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.field > span { font-size: 13px; color: var(--muted); }
+.field input, .field select {
+  width: 100%; height: 50px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--ivory); color: var(--ink); font: inherit; font-size: 15px;
+  transition: border-color .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease);
+  -webkit-appearance: none; appearance: none;
+}
+.field select {
+  padding-right: 38px; cursor: pointer;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23444' stroke-width='1.5'><path d='M1 1.5l5 5 5-5'/></svg>");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+.field input:hover, .field select:hover { border-color: rgba(32, 32, 32, .3); }
+.field input:focus, .field select:focus { outline: none; border-color: var(--navy); background-color: var(--paper); box-shadow: 0 0 0 3px rgba(40, 53, 131, .12); }
+.field.is-bad input, .field.is-bad select { border-color: #b4441c; box-shadow: 0 0 0 3px rgba(180, 68, 28, .1); }
+.check { grid-column: span 2; display: flex; align-items: center; gap: 12px; align-self: end; min-height: 50px; font-size: 14px; color: var(--ink-soft); cursor: pointer; }
+.check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--navy); cursor: pointer; }
+.invite__submit { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 4px; }
+.invite__msg { margin: 0; font-size: 14px; }
+.invite__msg.is-err { color: #b4441c; }
+.invite__msg.is-ok { color: var(--navy); }
+.invite__form.is-sent .invite__fields > :not(.invite__submit) { opacity: .45; transition: opacity .5s var(--ease); }
+.invite__form.is-sent .btn { display: none; }
+.invite__form.is-sent .invite__msg { font-size: 16px; }
+@media (max-width: 1100px) {
+  .invite__form { grid-template-columns: 1fr; gap: 24px; }
+  .invite__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .check { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .invite__form { margin: 0 10px 10px 26px; padding: 24px 18px; }
+  .invite__fields { grid-template-columns: 1fr; }
+  .invite__submit .btn { width: 100%; justify-content: center; }
+}
+.footer__trail img { backface-visibility: hidden; }
+.footer__trail img.is-cut { width: clamp(132px, 12.5vw, 240px); filter: none; }

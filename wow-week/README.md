@@ -34,6 +34,6 @@ Sticky "Plan your visit" in the header (desktop) and a bottom dock (mobile). Red
 ## To confirm with the client
 - Weekday/date mismatch in the brief: 27 December and 3 January cannot be a Friday and a Sunday in the same season. The page uses the brief's wording exactly
 - Final target of the primary CTA (currently: scroll to Visit section; the Visit CTA opens Google Maps directions to Luttik Oudorp 90)
-- Booking/RSVP for moodboard workshops (labelled placeholder in the Visit section)
+- Sign-up form in the invitation card: validates and shows a thank-you message, but is not yet connected to anything. Hook it up to the client's form handler, email or CRM before launch
 - Real photos of Anje Ubbens' rugs (current image is a DSCO tufted rug detail), food and wine, and the paintings hung in the showroom
 - Approved paintings and caption details for the exhibition

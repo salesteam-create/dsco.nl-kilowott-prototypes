@@ -16,8 +16,10 @@
 
   // texts used by scripts
   window.WOW_STR = {
-    nl: { copied: 'Link gekopieerd', copy: 'Kopieer link', share: 'De WOW Week in Alkmaar · Dutch Seating Company · 27 december – 3 januari' },
-    en: { copied: 'Link copied', copy: 'Copy link', share: 'The WOW Week in Alkmaar · Dutch Seating Company · 27 December – 3 January' }
+    nl: { copied: 'Link gekopieerd', copy: 'Kopieer link', share: 'De WOW Week in Alkmaar · Dutch Seating Company · 27 december – 3 januari',
+          formOk: 'Bedankt! We hebben je aanmelding ontvangen en bevestigen per e-mail.', formErr: 'Vul je naam, een geldig e-mailadres en een dag in.' },
+    en: { copied: 'Link copied', copy: 'Copy link', share: 'The WOW Week in Alkmaar · Dutch Seating Company · 27 December – 3 January',
+          formOk: 'Thank you! We have received your sign-up and will confirm by email.', formErr: 'Please fill in your name, a valid email address and a day.' }
   }[lang];
 
   if (lang === 'en' && window.WOW_EN) {
